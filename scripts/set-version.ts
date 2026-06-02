@@ -1,6 +1,6 @@
 const { execSync } = require('child_process');
-const { writeFileSync } = require('fs');
-
+const { writeFileSync, mkdirSync, existsSync } = require('fs');
+const path = require('path');
 
 const gitTag = execSync('git describe --tags --always').toString().trim();
 const commitHash = execSync('git rev-parse --short HEAD').toString().trim();
@@ -19,4 +19,11 @@ export const APP_VERSION = {
 };
 `;
 
-writeFileSync('src/environments/version.ts', versionContent);
+const filePath = 'src/environments/version.ts';
+const dir = path.dirname(filePath);
+
+if (!existsSync(dir)) {
+  mkdirSync(dir, { recursive: true });
+}
+
+writeFileSync(filePath, versionContent);
