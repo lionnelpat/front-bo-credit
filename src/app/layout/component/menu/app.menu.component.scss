@@ -1,0 +1,107 @@
+.sidebar-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar-width, 20rem);
+  background: var(--surface-overlay);
+  border-top: 1px solid var(--surface-border);
+  padding: 0.6rem 0.75rem;
+  transition: width var(--layout-section-transition-duration), padding var(--layout-section-transition-duration);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.footer-version {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-version-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  background: var(--surface-100);
+  border: 1px solid var(--surface-border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-color);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.footer-version-date {
+  font-size: 0.7rem;
+  color: var(--text-color-secondary);
+  white-space: nowrap;
+}
+
+// Collapsed : cacher texte, adapter largeur
+:host-context(.layout-static-inactive) {
+  .sidebar-footer {
+    width: var(--sidebar-collapsed-width, 4.5rem);
+    padding: 0.6rem 0;
+  }
+
+  .footer-inner {
+    justify-content: center;
+  }
+
+  .footer-version {
+    display: none;
+  }
+}
+
+// ── Bouton toggle ─────────────────────────────────────────────────
+.footer-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: var(--surface-ground);
+  cursor: pointer;
+  color: var(--text-color-secondary);
+  transition: none;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: transparent;
+    border-color: var(--surface-border);
+    color: var(--text-color-secondary);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  i {
+    font-size: 0.8rem;
+  }
+}
+
+.timeline {
+  position: relative;
+  padding-left: 20px;
+  margin-left: 10px;
+  list-style: none;
+}
+
+.timeline:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10px;
+  width: 2px;
+  height: 100%;
+  background: var(--surface-border);
+}

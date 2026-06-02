@@ -1,0 +1,23 @@
+<ul class="layout-menu">
+  @for (item of model; track item.label) {
+    @if (!item['separator']) {
+      <li app-menuitem-component [item]="item" [root]="true"></li>
+    } @else {
+      <li class="menu-separator"></li>
+    }
+  }
+</ul>
+
+<div class="sidebar-footer">
+  <div class="footer-inner">
+    <div class="footer-version">
+      <span class="footer-version-tag">v{{ appVersion.version }}</span>
+      <span class="footer-version-date">{{ appVersion.date | date: 'dd MMM yyyy' }}</span>
+    </div>
+    <button class="footer-toggle-btn" type="button"
+            (click)="layoutService.onMenuToggle()"
+            [title]="layoutService.layoutState().staticMenuDesktopInactive ? 'Développer' : 'Réduire'">
+      <i [ngClass]="layoutService.layoutState().staticMenuDesktopInactive ? 'pi pi-chevron-right' : 'pi pi-chevron-left'"></i>
+    </button>
+  </div>
+</div>
