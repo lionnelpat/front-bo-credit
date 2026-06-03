@@ -1,22 +1,39 @@
 :root {
+    // ── Layout ───────────────────────────────────────────────────────────────
     --sidebar-width: 20rem;
     --sidebar-collapsed-width: 4.5rem;
-    --primary-color: var(--p-primary-color);
-    --primary-contrast-color: var(--p-primary-contrast-color);
-    --text-color: var(--p-text-color);
-    --text-color-secondary: var(--p-text-muted-color);
-    --surface-border: var(--p-content-border-color);
-    --surface-card: var(--p-content-background);
-    --surface-hover: var(--p-content-hover-background);
-    --surface-overlay: var(--p-overlay-popover-background);
-    --transition-duration: var(--p-transition-duration);
-    --maskbg: var(--p-mask-background);
-    --content-border-radius: var(--p-content-border-radius);
     --layout-section-transition-duration: 0.2s;
+
+    // ── Bridge PrimeNG → tokens legacy ───────────────────────────────────────
+    --primary-color:          var(--p-primary-color);
+    --primary-contrast-color: var(--p-primary-contrast-color);
+    --text-color:             var(--p-text-color);
+    --text-color-secondary:   var(--p-text-muted-color);
+    --surface-border:         var(--p-content-border-color);
+    --surface-card:           var(--p-content-background);
+    --surface-hover:          var(--p-content-hover-background);
+    --surface-overlay:        var(--p-overlay-popover-background);
+    --transition-duration:    var(--p-transition-duration);
+    --maskbg:                 var(--p-mask-background);
+    --content-border-radius:  var(--p-content-border-radius);
     --element-transition-duration: var(--p-transition-duration);
-    --focus-ring-width: var(--p-focus-ring-width);
-    --focus-ring-style: var(--p-focus-ring-style);
-    --focus-ring-color: var(--p-focus-ring-color);
+    --focus-ring-width:  var(--p-focus-ring-width);
+    --focus-ring-style:  var(--p-focus-ring-style);
+    --focus-ring-color:  var(--p-focus-ring-color);
     --focus-ring-offset: var(--p-focus-ring-offset);
     --focus-ring-shadow: var(--p-focus-ring-shadow);
+
+    // ── Palette CBAO (amber) — valeurs explicites pour usage SCSS/CSS direct ─
+    --primary-50:  #fffbeb;
+    --primary-100: #fef3c7;
+    --primary-200: #ffe69c;
+    --primary-300: #fcd34d;
+    --primary-400: #fbbf24;
+    --primary-500: #f59e0b;
+    --primary-600: #d97706;
+    --primary-700: #b45309;
+    --primary-800: #92400e;
+    --primary-900: #78350f;
+
+    --focus-ring: 0 0 0 2px rgba(255, 200, 50, 0.45);
 }

@@ -1,0 +1,53 @@
+<!-- Bouton avatar ─────────────────────────────────────────────────────────── -->
+<button
+  type="button"
+  class="user-avatar-btn"
+  (click)="togglePopover($event)"
+  aria-haspopup="true"
+  aria-label="Menu utilisateur"
+>
+  <p-avatar
+    [label]="initials()"
+    shape="circle"
+    styleClass="user-avatar"
+  />
+</button>
+
+<!-- Dropdown ─────────────────────────────────────────────────────────────── -->
+<p-popover #userPopover>
+  <div class="user-popover">
+
+    <!-- En-tête utilisateur -->
+    <div class="user-popover__header">
+      <p-avatar
+        [label]="initials()"
+        shape="circle"
+        size="large"
+        styleClass="user-avatar user-avatar--lg"
+      />
+      <div class="user-popover__info">
+        <span class="user-popover__name">{{ displayName() }}</span>
+        <span class="user-popover__email">{{ displayEmail() }}</span>
+        @if (primaryRole()) {
+          <span class="user-popover__role">{{ primaryRole() }}</span>
+        }
+      </div>
+    </div>
+
+    <p-divider styleClass="my-2" />
+
+    <!-- Actions -->
+    <div class="user-popover__actions">
+      <p-button
+        label="Se déconnecter"
+        icon="pi pi-sign-out"
+        severity="danger"
+        [text]="true"
+        size="small"
+        styleClass="w-full justify-start"
+        (onClick)="logout()"
+      />
+    </div>
+
+  </div>
+</p-popover>

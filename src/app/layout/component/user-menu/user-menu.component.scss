@@ -1,0 +1,92 @@
+// ── Bouton avatar dans la topbar ──────────────────────────────────────────
+.user-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 0 0 3px var(--p-primary-200);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--p-primary-500);
+    outline-offset: 2px;
+  }
+}
+
+// ── Avatar générique ──────────────────────────────────────────────────────
+:host ::ng-deep .user-avatar .p-avatar {
+  background: var(--p-primary-500);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  width: 2.2rem;
+  height: 2.2rem;
+
+  &--lg {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1rem;
+  }
+}
+
+// ── Popover contenu ───────────────────────────────────────────────────────
+.user-popover {
+  min-width: 240px;
+  padding: 0.25rem 0;
+}
+
+.user-popover__header {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1rem;
+}
+
+.user-popover__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  overflow: hidden;
+}
+
+.user-popover__name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--p-text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-popover__email {
+  font-size: 0.78rem;
+  color: var(--p-text-muted-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-popover__role {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--p-primary-100);
+  color: var(--p-primary-700);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.user-popover__actions {
+  padding: 0.25rem 0.5rem 0.5rem;
+}

@@ -2,17 +2,34 @@ import { Routes } from '@angular/router';
 import { AppLayout } from './layout/component/app.layout';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { Notfound } from './pages/notfound/notfound';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-    {
-        path: '',
-        component: AppLayout,
-        children: [
-            { path: '', component: Dashboard },
-            { path: 'pages', loadChildren: () => import('./pages/pages.routes') }
-        ]
-    },
-    { path: 'notfound', component: Notfound },
-    { path: 'auth', loadChildren: () => import('./pages/auth/auth.routes') },
-    { path: '**', redirectTo: '/notfound' }
+  // Redirection initiale → login
+  {
+    path: '',
+    redirectTo: 'auth/login',
+    pathMatch: 'full'
+  },
+
+  // Routes protégées — shell avec sidebar/topbar
+  {
+    path: '',
+    component: AppLayout,
+    canActivate: [authGuard],
+    children: [
+      { path: 'dashboard', component: Dashboard, title: 'Tableau de bord — BO Crédit' },
+      { path: 'pages', loadChildren: () => import('./pages/pages.routes') }
+    ]
+  },
+
+  // Authentification — hors shell
+  {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/auth.routes')
+  },
+
+  // Pages utilitaires
+  { path: 'notfound', component: Notfound },
+  { path: '**', redirectTo: '/notfound' }
 ];

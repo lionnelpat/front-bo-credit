@@ -1,54 +1,18 @@
 <div class="layout-topbar">
+
+  <!-- Logo ─────────────────────────────────────────────────────────────── -->
   <div class="layout-topbar-logo-container">
     <div class="sidebar-logo">
-      <img *ngIf="!layoutService.layoutState().staticMenuDesktopInactive"
-           src="assets/logos/logo-cbao.svg" alt="CBAO" class="sidebar-logo-img" />
-      <img *ngIf="layoutService.layoutState().staticMenuDesktopInactive"
-           src="assets/logos/logo-cbao.svg" alt="CBAO" class="sidebar-logo-img sidebar-logo-img--preview" />
+      <img src="assets/logos/logo-cbao.svg" alt="CBAO" class="sidebar-logo-img"
+           [class.sidebar-logo-img--preview]="layoutService.layoutState().staticMenuDesktopInactive" />
+
     </div>
   </div>
 
+  <!-- Actions ──────────────────────────────────────────────────────────── -->
   <div class="layout-topbar-actions">
-
-            <div class="layout-config-menu">
-              <button type="button" class="layout-topbar-action" (click)="toggleDarkMode()" aria-label="Toggle dark mode">
-                <i
-                  [ngClass]="{ 'pi': true, 'pi-moon': layoutService.isDarkTheme(), 'pi-sun': !layoutService.isDarkTheme() }"></i>
-              </button>
-              <div class="relative">
-                <button
-                  class="layout-topbar-action layout-topbar-action-highlight"
-                  pStyleClass="@next"
-                  enterFromClass="hidden"
-                  enterActiveClass="animate-scalein"
-                  leaveToClass="hidden"
-                  leaveActiveClass="animate-fadeout"
-                  [hideOnOutsideClick]="true"
-                  aria-label="Theme configurator"
-                >
-                  <i class="pi pi-palette"></i>
-                </button>
-                <app-configurator />
-              </div>
-            </div>
-
-    <!--        <button class="layout-topbar-menu-button layout-topbar-action" pStyleClass="@next" enterFromClass="hidden"-->
-    <!--                enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout"-->
-    <!--                [hideOnOutsideClick]="true" aria-label="More actions">-->
-    <!--          <i class="pi pi-ellipsis-v"></i>-->
-    <!--        </button>-->
-
-    <!--        <div class="layout-topbar-menu hidden lg:block">-->
-    <!--          <div class="layout-topbar-menu-content">-->
-    <!--            <button type="button" class="layout-topbar-action">-->
-    <!--              <i class="pi pi-bell"></i>-->
-    <!--              <span>Notifications</span>-->
-    <!--            </button>-->
-    <!--            <button type="button" class="layout-topbar-action">-->
-    <!--              <i class="pi pi-user"></i>-->
-    <!--              <span>Profil</span>-->
-    <!--            </button>-->
-    <!--          </div>-->
-    <!--        </div>-->
+    <span class="topbar-separator" aria-hidden="true"></span>
+    <app-user-menu />
   </div>
+
 </div>
