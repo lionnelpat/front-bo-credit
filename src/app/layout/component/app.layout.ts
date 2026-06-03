@@ -1,0 +1,52 @@
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { AppTopbarComponent } from './topbar/app.topbar.component';
+import { AppSidebar } from './sidebar/app.sidebar.component';
+import { AppFooter } from './app.footer';
+import { LayoutService } from '@/app/layout/service/layout.service';
+
+@Component({
+  selector: 'app-layout',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule, AppTopbarComponent, AppSidebar, RouterModule],
+  standalone: true,
+  template: `
+    <div class="layout-wrapper" [ngClass]="containerClass()">
+      <app-topbar></app-topbar>
+      <app-sidebar-component></app-sidebar-component>
+      <div class="layout-main-container">
+        <div class="layout-main">
+          <router-outlet></router-outlet>
+        </div>
+<!--        <app-footer></app-footer>-->
+      </div>
+      <div class="layout-mask"></div>
+    </div>`
+})
+export class AppLayout {
+    layoutService = inject(LayoutService);
+
+    constructor() {
+        effect(() => {
+            const state = this.layoutService.layoutState();
+            if (state.mobileMenuActive) {
+                document.body.classList.add('blocked-scroll');
+            } else {
+                document.body.classList.remove('blocked-scroll');
+            }
+        });
+    }
+
+    containerClass = computed(() => {
+        const config = this.layoutService.layoutConfig();
+        const state = this.layoutService.layoutState();
+        return {
+            'layout-overlay': config.menuMode === 'overlay',
+            'layout-static': config.menuMode === 'static',
+            'layout-static-inactive': state.staticMenuDesktopInactive && config.menuMode === 'static',
+            'layout-overlay-active': state.overlayMenuActive,
+            'layout-mobile-active': state.mobileMenuActive
+        };
+    });
+}

@@ -1,0 +1,15 @@
+ul {
+  overflow: hidden;
+  animation: submenuExpand 450ms cubic-bezier(0.86, 0, 0.07, 1) forwards;
+}
+
+@keyframes submenuExpand {
+  from {
+    max-height: 0;
+    overflow: hidden;
+  }
+  to {
+    max-height: 1000px;
+    overflow: visible;
+  }
+}
