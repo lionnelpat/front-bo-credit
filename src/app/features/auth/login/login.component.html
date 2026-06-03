@@ -1,0 +1,126 @@
+<!-- login.component.html -->
+<div class="login-container">
+  <!-- Section gauche avec informations -->
+  <div class="login-left">
+    <div class="logo-section">
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <div class="logo-text">
+          <div class="logo-title">BO Crédit</div>
+          <div class="logo-subtitle">CBAO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h1 class="main-title">La gestion intelligente du crédit</h1>
+      <p class="main-description">
+        Pilotez vos dossiers de crédit, suivez les décisions et gérez les risques depuis une
+        plateforme centralisée et sécurisée.
+      </p>
+
+      <ul class="features-list">
+        <li class="feature-item">
+          <div class="feature-icon"><i class="pi pi-chart-bar"></i></div>
+          <div class="feature-content">
+            <h3>Tableau de bord décisionnel</h3>
+            <p>Visualisez vos indicateurs en temps réel</p>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon"><i class="pi pi-shield"></i></div>
+          <div class="feature-content">
+            <h3>Sécurité bancaire</h3>
+            <p>Protection maximale de vos données</p>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon"><i class="pi pi-bolt"></i></div>
+          <div class="feature-content">
+            <h3>Traitement automatisé</h3>
+            <p>Accélérez l'instruction des dossiers</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section droite avec formulaire -->
+  <div class="login-right">
+    <div class="login-form-container">
+      <div class="welcome-section">
+        <h2 class="welcome-title">Bienvenue</h2>
+        <p class="welcome-subtitle">Connectez-vous à votre espace Backoffice Crédit</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form card" novalidate>
+
+        <app-input-text
+          fieldId="username"
+          [name]="form.controls.username"
+          label="Identifiant"
+          placeholder="Entrez votre identifiant"
+          [isError]="submitted && form.controls.username.invalid"
+          errorMessage="L'identifiant est requis."
+          [styles]="{ padding: '0.75rem' }"
+        />
+
+        <app-input-password
+          fieldId="password"
+          [name]="form.controls.password"
+          label="Mot de passe"
+          placeholder="Entrez votre mot de passe"
+          [isError]="submitted && form.controls.password.invalid"
+          errorMessage="Le mot de passe est requis."
+        />
+
+        <p-button
+          type="submit"
+          label="Se connecter"
+          icon="pi pi-sign-in"
+          iconPos="right"
+          [loading]="loading"
+          loadingIcon="pi pi-spinner pi-spin"
+          styleClass="w-full"
+          [disabled]="loading"
+        />
+      </form>
+
+      @if (!isProd) {
+        <div class="demo-accounts">
+          <div class="demo-title">Comptes de démonstration</div>
+          <div class="demo-grid">
+            <div class="demo-account" (click)="fillDemoAccount('manager')">
+              <div class="demo-account-role">🔵 Gestionnaire</div>
+              <div class="demo-account-status">Connexion rapide</div>
+            </div>
+            <div class="demo-account" (click)="fillDemoAccount('controller')">
+              <div class="demo-account-role">🟢 Contrôleur</div>
+              <div class="demo-account-status">Connexion rapide</div>
+            </div>
+            <div class="demo-account" (click)="fillDemoAccount('auditor')">
+              <div class="demo-account-role">🟣 Auditeur</div>
+              <div class="demo-account-status">Connexion rapide</div>
+            </div>
+            <div class="demo-account" (click)="fillDemoAccount('admin')">
+              <div class="demo-account-role">🔴 Admin</div>
+              <div class="demo-account-status">Connexion rapide</div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <div class="ssl-notice">
+        <i class="pi pi-lock"></i>
+        Connexion sécurisée SSL
+      </div>
+
+      <div class="footer-text">
+        © 2026 CBAO - Compagnie Bancaire de l'Afrique de l'Ouest<br>
+        Application sécurisée - Version 1.0.0
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-toast key="login" position="top-right" />

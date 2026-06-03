@@ -1,0 +1,15 @@
+<div class="field mb-4 w-full">
+  <label [for]="fieldId">{{ label }}</label>
+  <input
+    pInputText
+    [id]="fieldId"
+    [formControl]="name"
+    [placeholder]="placeholder"
+    [ngStyle]="styles"
+    [ngClass]="{ 'ng-invalid ng-dirty': isError }"
+    class="w-full"
+  />
+  @if (isError) {
+    <small class="text-red-500 mt-1 block">{{ errorMessage }}</small>
+  }
+</div>

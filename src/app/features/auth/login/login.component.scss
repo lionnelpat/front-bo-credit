@@ -1,0 +1,415 @@
+/* login.component.css */
+
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.login-container {
+  display: flex;
+  height: 100vh;
+  font-family: var(--font-family, 'Inter', sans-serif);
+}
+
+.login-left {
+  flex: 1;
+  background-image: url("../../../../assets/layout/images/credit_as_a_service.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+  color: white;
+  overflow: hidden;
+}
+
+
+.login-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(64, 71, 84, 0.82); /* noir/gris avec opacité */
+  opacity: 0.8;
+}
+
+.logo-section {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 3rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.logo-icon {
+  width: 60px;
+  height: 60px;
+  background-image: url('../../../../assets/layout/images/logo_cbao.png');
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  font-size: 24px;
+  background-size: cover;
+  color: white;
+  font-weight: bold;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.logo-subtitle {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.content-section {
+  position: relative;
+  z-index: 2;
+}
+
+.main-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: #fefefe;
+}
+
+.main-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.95;
+  margin-bottom: 3rem;
+}
+
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  opacity: 0.95;
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.feature-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: white;
+}
+
+.feature-content p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.login-right {
+  flex: 1;
+  background: var(--surface-0, white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.welcome-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text-color, #2c3e50);
+  margin-bottom: 0.5rem;
+}
+
+.welcome-subtitle {
+  color: var(--text-color-secondary, #64748b);
+  font-size: 0.95rem;
+}
+
+.login-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-color, #374151);
+  font-size: 0.9rem;
+}
+
+.form-input {
+  width: 100% !important;
+  padding: 0.875rem 1rem !important;
+  border: 2px solid var(--surface-border, #e5e7eb) !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  transition: all 0.2s ease !important;
+  background: var(--surface-0, white) !important;
+}
+
+.form-input:focus {
+  border-color: var(--primary-color, #ef4223) !important;
+  box-shadow: 0 0 0 3px var(--primary-color-alpha, rgba(102, 126, 234, 0.1)) !important;
+}
+
+.form-input.ng-invalid.ng-touched {
+  border-color: var(--red-500, #ef4444) !important;
+}
+
+.p-input-icon-left > input {
+  padding-left: 2.75rem !important;
+}
+
+.p-input-icon-right > input {
+  padding-right: 2.75rem !important;
+}
+
+.p-input-icon-left.p-input-icon-right > input {
+  padding-left: 2.75rem !important;
+  padding-right: 2.75rem !important;
+}
+
+.password-toggle {
+  cursor: pointer;
+  color: var(--text-color-secondary, #9ca3af);
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: var(--primary-color, #ef4223);
+}
+
+::ng-deep .submit-btn .p-button {
+  width: 100%;
+  padding: 0.875rem !important;
+  background: linear-gradient(135deg, #ef4223 0%, #e5a407 100%) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+::ng-deep .submit-btn .p-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgb(96, 46, 19) !important;
+}
+
+::ng-deep .submit-btn .p-button:active {
+  transform: translateY(0);
+}
+
+::ng-deep .submit-btn .p-button:disabled {
+  opacity: 0.7;
+  transform: none;
+}
+
+.demo-accounts {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--surface-border, #e5e7eb);
+}
+
+.demo-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-color, #374151);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.demo-account {
+  padding: 0.75rem;
+  border: 1px solid var(--surface-border, #e5e7eb);
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--surface-50, #f9fafb);
+}
+
+.demo-account:hover {
+  border-color: var(--primary-color, #ef4223);
+  background: var(--primary-50, #f0f4ff);
+}
+
+.demo-account-role {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-color, #374151);
+  margin-bottom: 0.25rem;
+}
+
+.demo-account-status {
+  font-size: 0.7rem;
+  color: var(--green-500, #10b981);
+}
+
+.ssl-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-color-secondary, #64748b);
+}
+
+.ssl-notice i {
+  margin-right: 0.5rem;
+  color: var(--green-500, #10b981);
+}
+
+.footer-text {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-color-secondary, #64748b);
+  line-height: 1.4;
+}
+
+.p-error {
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Messages PrimeNG */
+::ng-deep .p-message {
+  margin-bottom: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-left {
+    flex: none;
+    height: 40vh;
+    padding: 2rem;
+  }
+
+  .main-title {
+    font-size: 1.75rem;
+  }
+
+  .features-list {
+    display: none;
+  }
+
+  .login-right {
+    flex: 1;
+    padding: 1.5rem;
+  }
+
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-left {
+    padding: 1.5rem;
+  }
+
+  .login-right {
+    padding: 1rem;
+  }
+
+  .main-title {
+    font-size: 1.5rem;
+  }
+
+  .welcome-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Animations */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.login-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.login-right {
+  animation: slideInRight 0.6s ease-out;
+}
