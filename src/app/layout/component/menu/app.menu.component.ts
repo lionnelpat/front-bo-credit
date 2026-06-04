@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/cor
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MenuItem } from 'primeng/api';
-import { APP_VERSION } from '@/environnements/version';
 import { LayoutService } from '@/app/layout/service/layout.service';
 import { AppMenuitemComponent } from '@/app/layout/component/menuitem/app.menuitem.component';
+import { APP_VERSION } from '@/environments/version';
 
 @Component({
   selector: 'app-menu',
