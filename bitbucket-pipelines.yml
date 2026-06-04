@@ -1,0 +1,157 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Bitbucket Pipelines — BO Crédit Front (Angular 21)
+#
+# Variables à configurer dans Bitbucket → Repository Settings → Variables :
+#   DOCKER_REGISTRY   ex: docker.io  (ou registry.cbao.sn pour un registry privé)
+#   DOCKER_USERNAME   identifiant du registry
+#   DOCKER_PASSWORD   mot de passe / token (marquer "secured")
+#   DOCKER_IMAGE      ex: cbao/bo-credit-front
+#
+# Déclenchement :
+#   feature/*  → typecheck + tests + docker build (vérification sans push)
+#   develop    → typecheck + tests + build Angular + docker push :develop
+#   main       → typecheck + tests + build Angular + docker push :latest + :vX.Y.Z
+#   PRs (/**)  → typecheck + tests (pas de build Docker)
+# ─────────────────────────────────────────────────────────────────────────────
+
+image: node:22-alpine
+
+options:
+  max-time: 30  # timeout global (minutes)
+
+definitions:
+  # ── Cache npm ────────────────────────────────────────────────────────────────
+  caches:
+    npm: ~/.npm
+
+  # ── Étapes réutilisables ─────────────────────────────────────────────────────
+  steps:
+
+    # ── 1. Vérification TypeScript ─────────────────────────────────────────────
+    - step: &typecheck
+        name: "✅ TypeScript Check"
+        caches: [npm]
+        script:
+          - npm ci --legacy-peer-deps --prefer-offline
+          - echo "→ Vérification du code source..."
+          - npx tsc --noEmit
+          - echo "→ Vérification des fichiers de test..."
+          - npx tsc --noEmit -p tsconfig.spec.json
+          - echo "✔ Aucune erreur TypeScript"
+
+    # ── 2. Tests unitaires ──────────────────────────────────────────────────────
+    - step: &unit-tests
+        name: "🧪 Unit Tests (Vitest)"
+        caches: [npm]
+        script:
+          - npm ci --legacy-peer-deps --prefer-offline
+          - mkdir -p test-results
+          - npm run test:ci
+        after-script:
+          # Rapport de tests lisible dans l'onglet "Tests" de Bitbucket
+          - |
+            if [ -f test-results/junit.xml ]; then
+              echo "✔ Rapport JUnit généré"
+            fi
+        artifacts:
+          - test-results/junit.xml
+
+    # ── 3. Build Angular production ─────────────────────────────────────────────
+    - step: &angular-build
+        name: "🏗️ Angular Build (production)"
+        caches: [npm]
+        script:
+          - npm ci --legacy-peer-deps --prefer-offline
+          - npm run build -- --configuration production
+          - echo "✔ Build Angular terminé → dist/"
+        artifacts:
+          - dist/**
+
+    # ── 4. Build Docker — vérification seule (feature) ──────────────────────────
+    - step: &docker-verify
+        name: "🐳 Docker Build (verify — no push)"
+        services: [docker]
+        script:
+          - docker build --no-cache -t "$BITBUCKET_REPO_SLUG:$BITBUCKET_COMMIT" .
+          - echo "✔ Image Docker buildée avec succès (non publiée)"
+
+    # ── 5. Build Docker + Push → develop ─────────────────────────────────────────
+    - step: &docker-push-develop
+        name: "🐳 Docker Push → :develop"
+        services: [docker]
+        script:
+          - echo "$DOCKER_PASSWORD" | docker login "$DOCKER_REGISTRY" -u "$DOCKER_USERNAME" --password-stdin
+          - docker build -t "$DOCKER_IMAGE:develop" -t "$DOCKER_IMAGE:$BITBUCKET_COMMIT" .
+          - docker push "$DOCKER_IMAGE:develop"
+          - docker push "$DOCKER_IMAGE:$BITBUCKET_COMMIT"
+          - echo "✔ Image publiée → $DOCKER_IMAGE:develop"
+
+    # ── 6. Build Docker + Push → main ────────────────────────────────────────────
+    - step: &docker-push-main
+        name: "🐳 Docker Push → :latest + :vX.Y.Z"
+        services: [docker]
+        script:
+          # Lire la version depuis package.json
+          - VERSION=$(node -p "require('./package.json').version")
+          - echo "→ Publication de la version $VERSION"
+          - echo "$DOCKER_PASSWORD" | docker login "$DOCKER_REGISTRY" -u "$DOCKER_USERNAME" --password-stdin
+          - docker build
+              -t "$DOCKER_IMAGE:latest"
+              -t "$DOCKER_IMAGE:v$VERSION"
+              -t "$DOCKER_IMAGE:$BITBUCKET_COMMIT"
+              .
+          - docker push "$DOCKER_IMAGE:latest"
+          - docker push "$DOCKER_IMAGE:v$VERSION"
+          - docker push "$DOCKER_IMAGE:$BITBUCKET_COMMIT"
+          - echo "✔ Image publiée → $DOCKER_IMAGE:latest et :v$VERSION"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Pipelines
+# ─────────────────────────────────────────────────────────────────────────────
+pipelines:
+
+  # ── Pull Requests (toutes branches → toutes PRs) ────────────────────────────
+  pull-requests:
+    '**':
+      - parallel:
+          fail-fast: true
+          steps:
+            - step: *typecheck
+            - step: *unit-tests
+
+  # ── Branches ────────────────────────────────────────────────────────────────
+  branches:
+
+    # feature/* : vérifications + build Docker de contrôle (sans push)
+    'feature/*':
+      - parallel:
+          fail-fast: true
+          steps:
+            - step: *typecheck
+            - step: *unit-tests
+      - step: *docker-verify
+
+    # develop : vérifications + build Angular + push image :develop
+    develop:
+      - parallel:
+          fail-fast: true
+          steps:
+            - step: *typecheck
+            - step: *unit-tests
+      - step: *angular-build
+      - step:
+          <<: *docker-push-develop
+          deployment: staging
+
+    # main : vérifications + build Angular + push image :latest + :vX.Y.Z
+    main:
+      - parallel:
+          fail-fast: true
+          steps:
+            - step: *typecheck
+            - step: *unit-tests
+      - step: *angular-build
+      - step:
+          <<: *docker-push-main
+          deployment: production
+          trigger: manual  # ← confirmation manuelle avant de pousser en prod

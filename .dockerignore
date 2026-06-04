@@ -1,0 +1,24 @@
+# Dépendances — réinstallées dans le container
+node_modules/
+
+# Build local
+dist/
+.angular/
+
+# Git et IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Fichiers de dev uniquement
+*.spec.ts
+*.test.ts
+
+# Logs
+*.log
+npm-debug.log*
+
+# Variables d'environnement locales (ne jamais inclure dans l'image)
+.env
+.env.*

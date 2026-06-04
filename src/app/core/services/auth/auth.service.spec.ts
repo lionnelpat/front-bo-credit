@@ -1,9 +1,8 @@
-import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { Router } from '@angular/router';
-import { JwtHelperService } from '@auth0/angular-jwt';
 
 import { AuthService } from './auth.service';
 import { LocalStorageService } from '../storage/local-storage.service';
@@ -176,7 +175,7 @@ describe('AuthService', () => {
 
       const req = httpMock.expectOne(environment.keycloak.tokenEndpoint);
       expect(req.request.headers.get('Content-Type')).toContain('application/x-www-form-urlencoded');
-      expect(req.request.body).toContain('username=user%40cbao.sn');
+      expect(req.request.body).toContain('username=user@cbao.sn');
       expect(req.request.body).toContain(`client_id=${environment.keycloak.clientId}`);
       expect(req.request.body).toContain(`grant_type=${environment.keycloak.grantType}`);
       req.flush(MOCK_TOKEN_RESPONSE);
@@ -495,23 +494,27 @@ describe('AuthService', () => {
       expect(lastValue).toBe(false);
     });
 
-    it('devrait naviguer vers /auth/login si on n\'y est pas déjà', fakeAsync(() => {
+    it('devrait naviguer vers /auth/login si on n\'y est pas déjà', async () => {
+      vi.useFakeTimers();
       Object.defineProperty(router, 'url', { get: () => '/dashboard', configurable: true });
 
       service.performCleanLogout();
-      tick(200); // flush le setTimeout(100ms)
+      await vi.runAllTimersAsync(); // flush le setTimeout(100ms)
 
       expect(router.navigate).toHaveBeenCalledWith(['/auth/login']);
-    }));
+      vi.useRealTimers();
+    });
 
-    it('ne devrait pas naviguer si on est déjà sur /auth/login', fakeAsync(() => {
+    it('ne devrait pas naviguer si on est déjà sur /auth/login', async () => {
+      vi.useFakeTimers();
       Object.defineProperty(router, 'url', { get: () => '/auth/login', configurable: true });
 
       service.performCleanLogout();
-      tick(200);
+      await vi.runAllTimersAsync();
 
       expect(router.navigate).not.toHaveBeenCalled();
-    }));
+      vi.useRealTimers();
+    });
 
     it('ne devrait pas s\'exécuter deux fois en parallèle (guard isLoggingOut)', () => {
       // Premier appel

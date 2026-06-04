@@ -23,13 +23,12 @@ export class AppMenuComponent implements OnInit {
   ngOnInit() {
     this.model = [
       {
-        label: 'Accueil',
         items: [
           { label: 'Tableau de bord', icon: 'pi pi-fw pi-home', routerLink: ['/'] }
         ]
       },
       {
-        label: 'Crédit',
+        label: '',
         items: [
           { label: 'Dossiers', icon: 'pi pi-fw pi-folder', routerLink: ['/credit/dossiers'] },
           { label: 'Demandes', icon: 'pi pi-fw pi-file-plus', routerLink: ['/credit/demandes'] },
@@ -37,14 +36,14 @@ export class AppMenuComponent implements OnInit {
         ]
       },
       {
-        label: 'Administration',
+        label: '',
         items: [
           { label: 'Utilisateurs', icon: 'pi pi-fw pi-users', routerLink: ['/admin/users'] },
           { label: 'Paramètres', icon: 'pi pi-fw pi-cog', routerLink: ['/admin/settings'] },
         ]
       },
       {
-        label: 'Compte',
+        label: '',
         items: [
           { label: 'Connexion', icon: 'pi pi-fw pi-sign-in', routerLink: ['/auth/login'] }
         ]
