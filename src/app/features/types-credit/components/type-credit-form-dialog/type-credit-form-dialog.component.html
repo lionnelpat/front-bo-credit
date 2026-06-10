@@ -1,0 +1,270 @@
+<p-dialog
+  [visible]="visible()"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="true"
+  styleClass="type-credit-dialog"
+  (onHide)="onClose()"
+>
+  <ng-template pTemplate="header">
+    <div class="dialog-header">
+      <span class="dialog-header__title">{{ title }}</span>
+      <span class="dialog-header__subtitle">{{ subtitle }}</span>
+    </div>
+  </ng-template>
+
+  <form [formGroup]="form" class="dialog-form" (ngSubmit)="submit(true)" novalidate>
+
+    @if (errorMessage()) {
+      <p-message severity="error" [text]="errorMessage()!" styleClass="w-full mb-4" />
+    }
+
+    <!-- Nom produit -->
+    <div class="form-field form-field--full">
+      <label for="libelle" class="form-label">Nom produit <span class="required">*</span></label>
+      <input
+        pInputText
+        id="libelle"
+        formControlName="libelle"
+        placeholder="ex: Crédit immobilier"
+        [class.ng-invalid]="form.controls.libelle.invalid && form.controls.libelle.touched"
+      />
+      @if (form.controls.libelle.invalid && form.controls.libelle.touched) {
+        <small class="form-error">Le libellé est obligatoire</small>
+      }
+    </div>
+
+    <!-- Code & Pays -->
+    <div class="form-row">
+      <div class="form-field">
+        <label for="code" class="form-label">Code <span class="required">*</span></label>
+        <input
+          pInputText
+          id="code"
+          formControlName="code"
+          placeholder="ex: CRED_IMMO_SN"
+          [class.ng-invalid]="form.controls.code.invalid && form.controls.code.touched"
+        />
+        @if (form.controls.code.invalid && form.controls.code.touched) {
+          <small class="form-error">Le code est obligatoire</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="codePays" class="form-label">Pays <span class="required">*</span></label>
+        <p-select
+          inputId="codePays"
+          formControlName="codePays"
+          [options]="paysOptions()"
+          optionLabel="libelle"
+          optionValue="codePays"
+          placeholder="Sélectionner un pays"
+          [loading]="paysLoading()"
+          [filter]="true"
+          filterBy="libelle,codePays"
+          styleClass="w-full"
+          [class.ng-invalid]="form.controls.codePays.invalid && form.controls.codePays.touched"
+          aria-label="Sélectionner le pays"
+        >
+          <ng-template pTemplate="selectedItem" let-pays>
+            @if (pays) {
+              <div class="pays-option">
+                <span class="pays-option__flag" aria-hidden="true">{{ getFlag(pays.codePays) }}</span>
+                <span class="pays-option__label">{{ pays.libelle }}</span>
+                <span class="pays-option__code">{{ pays.codePays }}</span>
+              </div>
+            }
+          </ng-template>
+          <ng-template pTemplate="item" let-pays>
+            <div class="pays-option">
+              <span class="pays-option__flag" aria-hidden="true">{{ getFlag(pays.codePays) }}</span>
+              <span class="pays-option__label">{{ pays.libelle }}</span>
+              <span class="pays-option__code">{{ pays.codePays }}</span>
+            </div>
+          </ng-template>
+        </p-select>
+        @if (form.controls.codePays.invalid && form.controls.codePays.touched) {
+          <small class="form-error">Le pays est obligatoire</small>
+        }
+      </div>
+    </div>
+
+    <!-- Taux min / max -->
+    <div class="form-row">
+      <div class="form-field">
+        <label for="tauxMin" class="form-label">Taux min. <span class="required">*</span></label>
+        <input
+          pInputText
+          id="tauxMin"
+          type="number"
+          formControlName="tauxNominalMin"
+          placeholder="ex: 3.5"
+          [class.ng-invalid]="form.controls.tauxNominalMin.invalid && form.controls.tauxNominalMin.touched"
+        />
+        @if (form.controls.tauxNominalMin.invalid && form.controls.tauxNominalMin.touched) {
+          <small class="form-error">Taux min. requis</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="tauxMax" class="form-label">Taux max. <span class="required">*</span></label>
+        <input
+          pInputText
+          id="tauxMax"
+          type="number"
+          formControlName="tauxNominalMax"
+          placeholder="ex: 15"
+          [class.ng-invalid]="form.controls.tauxNominalMax.invalid && form.controls.tauxNominalMax.touched"
+        />
+        @if (form.controls.tauxNominalMax.invalid && form.controls.tauxNominalMax.touched) {
+          <small class="form-error">Taux max. requis</small>
+        }
+      </div>
+    </div>
+
+    <!-- Montant min / max -->
+    <div class="form-row">
+      <div class="form-field">
+        <label for="montantMin" class="form-label">Montant min. <span class="required">*</span></label>
+        <input
+          pInputText
+          id="montantMin"
+          type="number"
+          formControlName="montantMin"
+          placeholder="ex: 200 000"
+          [class.ng-invalid]="form.controls.montantMin.invalid && form.controls.montantMin.touched"
+        />
+        @if (form.controls.montantMin.invalid && form.controls.montantMin.touched) {
+          <small class="form-error">Montant min. requis</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="montantMax" class="form-label">Montant max. <span class="required">*</span></label>
+        <input
+          pInputText
+          id="montantMax"
+          type="number"
+          formControlName="montantMax"
+          placeholder="ex: 15 000 000"
+          [class.ng-invalid]="form.controls.montantMax.invalid && form.controls.montantMax.touched"
+        />
+        @if (form.controls.montantMax.invalid && form.controls.montantMax.touched) {
+          <small class="form-error">Montant max. requis</small>
+        }
+      </div>
+    </div>
+
+    <!-- Durée min / max -->
+    <div class="form-row">
+      <div class="form-field">
+        <label for="dureeMin" class="form-label">Durée min. (mois) <span class="required">*</span></label>
+        <input
+          pInputText
+          id="dureeMin"
+          type="number"
+          formControlName="dureeMinMois"
+          placeholder="ex: 5"
+          [class.ng-invalid]="form.controls.dureeMinMois.invalid && form.controls.dureeMinMois.touched"
+        />
+        @if (form.controls.dureeMinMois.invalid && form.controls.dureeMinMois.touched) {
+          <small class="form-error">Durée min. requise</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="dureeMax" class="form-label">Durée max. (mois) <span class="required">*</span></label>
+        <input
+          pInputText
+          id="dureeMax"
+          type="number"
+          formControlName="dureeMaxMois"
+          placeholder="ex: 120"
+          [class.ng-invalid]="form.controls.dureeMaxMois.invalid && form.controls.dureeMaxMois.touched"
+        />
+        @if (form.controls.dureeMaxMois.invalid && form.controls.dureeMaxMois.touched) {
+          <small class="form-error">Durée max. requise</small>
+        }
+      </div>
+    </div>
+
+    <!-- Taux défaut / Coefficient taxe -->
+<!--    <div class="form-row">-->
+<!--      <div class="form-field">-->
+<!--        <label for="tauxDefaut" class="form-label">Taux défaut <span class="required">*</span></label>-->
+<!--        <input-->
+<!--          pInputText-->
+<!--          id="tauxDefaut"-->
+<!--          type="number"-->
+<!--          formControlName="tauxNominalDefaut"-->
+<!--          placeholder="ex: 7"-->
+<!--          [class.ng-invalid]="form.controls.tauxNominalDefaut.invalid && form.controls.tauxNominalDefaut.touched"-->
+<!--        />-->
+<!--        @if (form.controls.tauxNominalDefaut.invalid && form.controls.tauxNominalDefaut.touched) {-->
+<!--          <small class="form-error">Taux défaut requis</small>-->
+<!--        }-->
+<!--      </div>-->
+
+<!--      <div class="form-field">-->
+<!--        <label for="coefTaxe" class="form-label">Coefficient taxe <span class="required">*</span></label>-->
+<!--        <input-->
+<!--          pInputText-->
+<!--          id="coefTaxe"-->
+<!--          type="number"-->
+<!--          formControlName="coefficientTaxe"-->
+<!--          placeholder="ex: 1.7"-->
+<!--          [class.ng-invalid]="form.controls.coefficientTaxe.invalid && form.controls.coefficientTaxe.touched"-->
+<!--        />-->
+<!--        @if (form.controls.coefficientTaxe.invalid && form.controls.coefficientTaxe.touched) {-->
+<!--          <small class="form-error">Coefficient requis</small>-->
+<!--        }-->
+<!--      </div>-->
+<!--    </div>-->
+
+    <!-- Description -->
+    <div class="form-field form-field--full">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        pTextarea
+        id="description"
+        formControlName="description"
+        rows="2"
+        placeholder="Description optionnelle..."
+        autoResize="true"
+      ></textarea>
+    </div>
+
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="dialog-footer">
+      <p-button
+        label="Annuler"
+        severity="secondary"
+        [outlined]="true"
+        [disabled]="loading()"
+        (onClick)="onClose()"
+      />
+      @if (mode() === 'create') {
+        <p-button
+          label="Créer sans activer"
+          severity="secondary"
+          [loading]="loading()"
+          (onClick)="submit(false)"
+        />
+        <p-button
+          label="Créer et activer"
+          [loading]="loading()"
+          (onClick)="submit(true)"
+        />
+      } @else {
+        <p-button
+          label="Enregistrer"
+          [loading]="loading()"
+          (onClick)="submit(true)"
+        />
+      }
+    </div>
+  </ng-template>
+</p-dialog>
