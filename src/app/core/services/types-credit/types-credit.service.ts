@@ -7,7 +7,7 @@ import {
   PagedResponse,
   TypeCredit,
   TypeCreditPayload,
-} from '../models/type-credit.model';
+} from '../../../features/types-credit/models/type-credit.model';
 
 @Injectable({ providedIn: 'root' })
 export class TypesCreditService {

@@ -17,7 +17,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { TagModule } from 'primeng/tag';
 import { MessageService, ConfirmationService, MenuItem } from 'primeng/api';
 import { TypeCredit, TypeCreditPayload } from '../../models/type-credit.model';
-import { TypesCreditService } from '../../services/types-credit.service';
+import { TypesCreditService } from '../../../../core/services/types-credit/types-credit.service';
 import { TypeCreditFormDialogComponent } from '../../components/type-credit-form-dialog/type-credit-form-dialog.component';
 import { getFlagEmoji } from '@/app/shared/utils/flag.utils';
 
