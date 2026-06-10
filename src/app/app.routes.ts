@@ -19,6 +19,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: 'dashboard', component: Dashboard, title: 'Tableau de bord — BO Crédit' },
+      {
+        path: 'types-credit',
+        loadChildren: () =>
+          import('./features/types-credit/types-credit.routes').then(
+            (m) => m.TYPES_CREDIT_ROUTES
+          ),
+      },
       { path: 'pages', loadChildren: () => import('./pages/pages.routes') }
     ]
   },

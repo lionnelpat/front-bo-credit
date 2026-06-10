@@ -20,5 +20,5 @@ export const environment = {
     grantType:    'password',
   },
 
-  apiBaseUrl: 'http://localhost:8080/ms-bo-credit/api/v1',
+  apiBaseUrl: 'http://localhost:8082/api/v1',
 };

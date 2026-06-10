@@ -24,28 +24,28 @@ export class AppMenuComponent implements OnInit {
     this.model = [
       {
         items: [
-          { label: 'Tableau de bord', icon: 'pi pi-fw pi-home', routerLink: ['/'] }
+          { label: 'Tableau de bord', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard'] }
         ]
       },
       {
         label: '',
         items: [
-          { label: 'Dossiers', icon: 'pi pi-fw pi-folder', routerLink: ['/credit/dossiers'] },
-          { label: 'Demandes', icon: 'pi pi-fw pi-file-plus', routerLink: ['/credit/demandes'] },
-          { label: 'Décisions', icon: 'pi pi-fw pi-check-circle', routerLink: ['/credit/decisions'] },
+          { label: 'Type Credit', icon: 'pi pi-fw pi-folder', routerLink: ['/types-credit'] },
+          // { label: 'Demandes', icon: 'pi pi-fw pi-file-plus', routerLink: ['/credit/demandes'] },
+          // { label: 'Décisions', icon: 'pi pi-fw pi-check-circle', routerLink: ['/credit/decisions'] },
         ]
       },
       {
         label: '',
         items: [
-          { label: 'Utilisateurs', icon: 'pi pi-fw pi-users', routerLink: ['/admin/users'] },
-          { label: 'Paramètres', icon: 'pi pi-fw pi-cog', routerLink: ['/admin/settings'] },
+          // { label: 'Utilisateurs', icon: 'pi pi-fw pi-users', routerLink: ['/admin/users'] },
+          // { label: 'Paramètres', icon: 'pi pi-fw pi-cog', routerLink: ['/admin/settings'] },
         ]
       },
       {
         label: '',
         items: [
-          { label: 'Connexion', icon: 'pi pi-fw pi-sign-in', routerLink: ['/auth/login'] }
+          // { label: 'Connexion', icon: 'pi pi-fw pi-sign-in', routerLink: ['/auth/login'] }
         ]
       }
     ];

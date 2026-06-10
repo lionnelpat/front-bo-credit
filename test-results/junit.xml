@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="166" failures="0" errors="0" time="5.732505667">
+    <testsuite name="src/app/app.spec.ts" timestamp="2026-06-10T10:41:06.983Z" hostname="MacBook-Pro-de-fintech.local" tests="1" failures="0" errors="0" skipped="0" time="0.033541041">
+        <testcase classname="src/app/app.spec.ts" name="App &gt; should create the app" time="0.032073958">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/services/auth/auth.service.spec.ts" timestamp="2026-06-10T10:41:06.984Z" hostname="MacBook-Pro-de-fintech.local" tests="46" failures="0" errors="0" skipped="0" time="0.088118209">
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; devrait être créé" time="0.016624084">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; devrait initialiser currentUser à null si aucun token en storage" time="0.00232575">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; devrait restaurer l&apos;utilisateur depuis le storage si le token est valide" time="0.004349834">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; authenticate() &gt; devrait faire un POST vers le token endpoint Keycloak" time="0.002979583">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; authenticate() &gt; devrait envoyer les credentials encodés en form-urlencoded" time="0.001848875">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; authenticate() &gt; ne devrait pas inclure le mot de passe en clair dans les headers" time="0.002027667">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; saveSession() &gt; devrait stocker l&apos;access_token dans le storage" time="0.001945167">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; saveSession() &gt; devrait stocker le refresh_token dans le storage" time="0.001640125">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; saveSession() &gt; devrait stocker l&apos;expiry calculé depuis expires_in" time="0.001409042">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; saveSession() &gt; devrait décoder le JWT et stocker les infos utilisateur" time="0.001398667">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; saveSession() &gt; devrait mettre à jour le signal currentUser" time="0.001270167">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; saveSession() &gt; devrait ne pas planter si le JWT est malformé" time="0.0042765">
+            <system-err>
+[AuthService] Impossible de décoder le token: Error: The inspected token doesn&apos;t appear to be a JWT. Check to make sure it has three parts and see https://jwt.io for more.
+    at JwtHelperService._decodeToken (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@auth0/angular-jwt/fesm2020/auth0-angular-jwt.mjs:80:19)
+    at JwtHelperService.decodeToken (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@auth0/angular-jwt/fesm2020/auth0-angular-jwt.mjs:72:21)
+    at _AuthService._decodeUserFromToken (/Users/patrick/Documents/04_Développement/WEB/projects/CBAO/digi_credit/front-bo-credit/src/app/core/services/auth/auth.service.ts:281:38)
+    at _AuthService.saveSession (/Users/patrick/Documents/04_Développement/WEB/projects/CBAO/digi_credit/front-bo-credit/src/app/core/services/auth/auth.service.ts:100:27)
+    at /Users/patrick/Documents/04_Développement/WEB/projects/CBAO/digi_credit/front-bo-credit/src/app/core/services/auth/auth.service.spec.ts:240:28
+    at Proxy.assertThrows (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/chai/index.js:2798:5)
+    at Proxy.methodWrapper (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/chai/index.js:1700:25)
+    at Proxy.&lt;anonymous&gt; (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/expect/dist/index.js:1216:12)
+    at Proxy.overwritingMethodWrapper (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/chai/index.js:1750:33)
+    at Proxy.&lt;anonymous&gt; (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/expect/dist/index.js:1552:16)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; isTokenValid() &gt; devrait retourner false si aucun token en storage" time="0.00088525">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; isTokenValid() &gt; devrait retourner true pour un token non expiré" time="0.000795208">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; isTokenValid() &gt; devrait retourner false pour un token expiré" time="0.000867041">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; isTokenValid() &gt; devrait retourner false pour un token malformé" time="0.001097834">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getAccessToken() &gt; devrait retourner null si aucun token" time="0.001212667">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getAccessToken() &gt; devrait retourner le token stocké" time="0.000966625">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getTokenRemainingMs() &gt; devrait retourner 0 si aucun expiry stocké" time="0.001176208">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getTokenRemainingMs() &gt; devrait retourner un entier positif pour un expiry futur" time="0.000952">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getTokenRemainingMs() &gt; devrait retourner 0 pour un expiry passé" time="0.000812708">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getUsernameFromToken() &gt; devrait retourner une chaîne vide si aucun token" time="0.000724792">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getUsernameFromToken() &gt; devrait retourner le preferred_username depuis le token" time="0.000838458">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getUserRoles() &gt; devrait retourner un tableau vide si aucun token" time="0.000894125">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getUserRoles() &gt; devrait retourner les rôles depuis realm_access" time="0.000987625">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getUserRoles() &gt; devrait fusionner realm_access.roles et roles racine sans doublons" time="0.000889292">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getUserRoles() &gt; devrait retourner un tableau vide pour un token malformé" time="0.000669625">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; hasRole() &gt; devrait retourner true si l&apos;utilisateur possède le rôle" time="0.000893083">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; hasRole() &gt; devrait retourner false si l&apos;utilisateur ne possède pas le rôle" time="0.000845292">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; hasRole() &gt; devrait retourner true si au moins un des rôles donnés est présent" time="0.001272583">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; hasRole() &gt; devrait retourner false si aucun des rôles n&apos;est présent" time="0.000952833">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; isAdmin() &gt; devrait retourner false pour un utilisateur standard" time="0.001566542">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; isAdmin() &gt; devrait retourner true pour un utilisateur admin" time="0.001714959">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; getUserInfo() &gt; devrait faire un GET vers le userinfo endpoint avec un Bearer token" time="0.001207709">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; refreshToken() &gt; devrait faire un POST vers le token endpoint avec grant_type=refresh_token" time="0.001360042">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; refreshToken() &gt; devrait appeler saveSession() avec la réponse" time="0.001649375">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; logout() &gt; devrait appeler performCleanLogout immédiatement si pas de refresh token" time="0.001198375">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; logout() &gt; devrait faire un POST vers le logout endpoint avec le refresh token" time="0.001017709">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; logout() &gt; devrait appeler performCleanLogout même si Keycloak retourne une erreur" time="0.001807208">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; performCleanLogout() &gt; devrait effacer la session (toutes les clés BOC_)" time="0.00141325">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; performCleanLogout() &gt; devrait réinitialiser currentUser à null" time="0.001842542">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; performCleanLogout() &gt; devrait émettre false sur sessionExpired$" time="0.001533208">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; performCleanLogout() &gt; devrait naviguer vers /auth/login si on n&apos;y est pas déjà" time="0.006424583">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; performCleanLogout() &gt; ne devrait pas naviguer si on est déjà sur /auth/login" time="0.001441875">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; performCleanLogout() &gt; ne devrait pas s&apos;exécuter deux fois en parallèle (guard isLoggingOut)" time="0.000923334">
+        </testcase>
+        <testcase classname="src/app/core/services/auth/auth.service.spec.ts" name="AuthService &gt; sessionExpired$ &gt; devrait émettre false par défaut" time="0.001466541">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/services/pays/pays.service.spec.ts" timestamp="2026-06-10T10:41:06.988Z" hostname="MacBook-Pro-de-fintech.local" tests="5" failures="0" errors="0" skipped="0" time="0.029311834">
+        <testcase classname="src/app/core/services/pays/pays.service.spec.ts" name="PaysService &gt; getAll() &gt; devrait effectuer un GET vers /pays" time="0.020005042">
+        </testcase>
+        <testcase classname="src/app/core/services/pays/pays.service.spec.ts" name="PaysService &gt; getAll() &gt; devrait retourner le tableau de pays (data.content)" time="0.003257584">
+        </testcase>
+        <testcase classname="src/app/core/services/pays/pays.service.spec.ts" name="PaysService &gt; getAll() &gt; devrait retourner les bonnes propriétés" time="0.001289416">
+        </testcase>
+        <testcase classname="src/app/core/services/pays/pays.service.spec.ts" name="PaysService &gt; getAll() &gt; devrait propager l&apos;erreur HTTP" time="0.001139125">
+        </testcase>
+        <testcase classname="src/app/core/services/pays/pays.service.spec.ts" name="PaysService &gt; getAll() &gt; devrait retourner un tableau vide si content est vide" time="0.002150083">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/services/storage/local-storage.service.spec.ts" timestamp="2026-06-10T10:41:06.989Z" hostname="MacBook-Pro-de-fintech.local" tests="20" failures="0" errors="0" skipped="0" time="0.04735225">
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; set() &gt; devrait stocker une chaîne JSON-sérialisée" time="0.012645958">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; set() &gt; devrait stocker un objet sérialisé" time="0.002023375">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; set() &gt; devrait stocker un nombre" time="0.001644625">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; set() &gt; ne devrait pas lever d&apos;erreur si localStorage est indisponible" time="0.00584025">
+            <system-err>
+[LocalStorage] Impossible d&apos;écrire la clé &quot;BOC_access_token&quot;: Error: QuotaExceededError
+    at Proxy.&lt;anonymous&gt; (/Users/patrick/Documents/04_Développement/WEB/projects/CBAO/digi_credit/front-bo-credit/src/app/core/services/storage/local-storage.service.spec.ts:46:15)
+    at Proxy.setItem (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/spy/dist/index.js:332:34)
+    at _LocalStorageService.set (/Users/patrick/Documents/04_Développement/WEB/projects/CBAO/digi_credit/front-bo-credit/src/app/core/services/storage/local-storage.service.ts:26:20)
+    at /Users/patrick/Documents/04_Développement/WEB/projects/CBAO/digi_credit/front-bo-credit/src/app/core/services/storage/local-storage.service.spec.ts:48:28
+    at Proxy.assertThrows (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/chai/index.js:2798:5)
+    at Proxy.methodWrapper (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/chai/index.js:1700:25)
+    at Proxy.&lt;anonymous&gt; (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/expect/dist/index.js:1216:12)
+    at Proxy.overwritingMethodWrapper (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/chai/index.js:1750:33)
+    at Proxy.&lt;anonymous&gt; (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/expect/dist/index.js:1552:16)
+    at Proxy.&lt;anonymous&gt; (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/expect/dist/index.js:1156:15)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; get() &gt; devrait retourner la valeur désérialisée" time="0.001310917">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; get() &gt; devrait retourner null si la clé est absente" time="0.000761375">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; get() &gt; devrait retourner null et supprimer la clé corrompue" time="0.002918834">
+            <system-err>
+[LocalStorage] Impossible de lire la clé &quot;BOC_user_info&quot;: SyntaxError: Expected property name or &apos;}&apos; in JSON at position 1 (line 1 column 2)
+    at JSON.parse (&lt;anonymous&gt;)
+    at _LocalStorageService.get (/Users/patrick/Documents/04_Développement/WEB/projects/CBAO/digi_credit/front-bo-credit/src/app/core/services/storage/local-storage.service.ts:41:19)
+    at /Users/patrick/Documents/04_Développement/WEB/projects/CBAO/digi_credit/front-bo-credit/src/app/core/services/storage/local-storage.service.spec.ts:65:30
+    at file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (&lt;anonymous&gt;)
+    at runWithCancel (file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/patrick/Documents/04_D%C3%A9veloppement/WEB/projects/CBAO/digi_credit/front-bo-credit/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (&lt;anonymous&gt;)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; get() &gt; devrait retourner un tableau" time="0.0011215">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; getString() &gt; devrait retourner le token brut (sans désérialisation JSON)" time="0.00082775">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; getString() &gt; devrait retourner null si la clé est absente" time="0.0008195">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; getString() &gt; ne devrait pas lever d&apos;erreur si localStorage est indisponible" time="0.000766709">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; remove() &gt; devrait supprimer une clé existante" time="0.000622583">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; remove() &gt; ne devrait pas lever d&apos;erreur sur une clé inexistante" time="0.000618917">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; has() &gt; devrait retourner true si la clé existe" time="0.000597083">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; has() &gt; devrait retourner false si la clé est absente" time="0.000510708">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; clearSession() &gt; devrait supprimer toutes les clés BOC_*" time="0.000703833">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; clearSession() &gt; ne devrait pas supprimer les clés d&apos;autres applications" time="0.003410292">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; clearSession() &gt; devrait fonctionner sur un storage vide" time="0.001975">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; round-trip set/get &gt; devrait conserver les données après un set/get" time="0.006234042">
+        </testcase>
+        <testcase classname="src/app/core/services/storage/local-storage.service.spec.ts" name="LocalStorageService &gt; round-trip set/get &gt; devrait conserver un timestamp numérique" time="0.000788125">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/services/types-credit/types-credit.service.spec.ts" timestamp="2026-06-10T10:41:06.990Z" hostname="MacBook-Pro-de-fintech.local" tests="17" failures="0" errors="0" skipped="0" time="0.050128042">
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; getAll() &gt; devrait effectuer un GET vers /types-credit" time="0.02148325">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; getAll() &gt; devrait retourner la page paginée (data)" time="0.002265583">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; getAll() &gt; devrait propager l&apos;erreur HTTP" time="0.002287792">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; create() &gt; devrait effectuer un POST vers /types-credit" time="0.002826959">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; create() &gt; devrait envoyer le payload correct" time="0.0017145">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; create() &gt; devrait retourner le TypeCredit créé (data)" time="0.00112525">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; create() &gt; devrait propager l&apos;erreur en cas de code dupliqué (409)" time="0.001800917">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; update() &gt; devrait effectuer un PUT vers /types-credit/:id" time="0.00197">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; update() &gt; devrait envoyer le payload mis à jour" time="0.001179292">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; update() &gt; devrait retourner le TypeCredit modifié" time="0.001481125">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; delete() &gt; devrait effectuer un DELETE vers /types-credit/:id" time="0.001310166">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; delete() &gt; devrait compléter sans valeur (void)" time="0.004105041">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; toggleActif() &gt; devrait effectuer un PATCH vers /types-credit/:id/statut" time="0.001417834">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; toggleActif() &gt; devrait envoyer actif=true en query param" time="0.000880625">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; toggleActif() &gt; devrait envoyer actif=false en query param" time="0.000729833">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; toggleActif() &gt; devrait envoyer un body null (pas de body JSON)" time="0.00079425">
+        </testcase>
+        <testcase classname="src/app/core/services/types-credit/types-credit.service.spec.ts" name="TypesCreditService &gt; toggleActif() &gt; devrait retourner le TypeCredit mis à jour" time="0.000918">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/auth/login/login.component.spec.ts" timestamp="2026-06-10T10:41:06.992Z" hostname="MacBook-Pro-de-fintech.local" tests="18" failures="0" errors="0" skipped="0" time="0.474354916">
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait créer le composant" time="0.149931167">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait initialiser le formulaire avec des champs vides" time="0.038816709">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; submitted devrait être false au démarrage" time="0.025286125">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; loading devrait être false au démarrage" time="0.018542458">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait marquer submitted=true et ne pas appeler authenticate si formulaire invalide" time="0.017519167">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait considérer le formulaire invalide si username est vide" time="0.01675475">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait considérer le formulaire invalide si password est vide" time="0.02061225">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait considérer le formulaire valide si les deux champs sont remplis" time="0.018146042">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait appeler authService.authenticate avec username et password" time="0.016976791">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait appeler authService.saveSession avec la réponse token" time="0.018886833">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait naviguer vers /dashboard après une connexion réussie" time="0.021161">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait remettre loading=false après succès" time="0.015951209">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; devrait remettre loading=false en cas d&apos;erreur" time="0.013906083">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; ne devrait pas naviguer en cas d&apos;erreur d&apos;authentification" time="0.015445125">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; fillDemoAccount() &gt; devrait pré-remplir les identifiants admin" time="0.014337542">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; fillDemoAccount() &gt; devrait pré-remplir les identifiants manager" time="0.020268292">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; fillDemoAccount() &gt; devrait remettre submitted=false après le pré-remplissage" time="0.017153">
+        </testcase>
+        <testcase classname="src/app/features/auth/login/login.component.spec.ts" name="LoginComponent &gt; fillDemoAccount() &gt; ne devrait rien faire pour un rôle inconnu" time="0.013143833">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" timestamp="2026-06-10T10:41:06.993Z" hostname="MacBook-Pro-de-fintech.local" tests="33" failures="0" errors="0" skipped="0" time="4.083296083">
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode création (typeCredit = null) &gt; devrait créer le composant" time="0.373680458">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode création (typeCredit = null) &gt; devrait être en mode &quot;create&quot;" time="0.158551">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode création (typeCredit = null) &gt; devrait avoir le formulaire vide" time="0.135700458">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode création (typeCredit = null) &gt; devrait charger les pays au ngOnInit" time="0.133342459">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode création (typeCredit = null) &gt; devrait afficher le bon titre" time="0.129997583">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode création (typeCredit = null) &gt; devrait afficher le bon sous-titre" time="0.124152208">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait être en mode &quot;edit&quot;" time="0.12535925">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir le champ libelle" time="0.118159334">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir le champ code" time="0.112971542">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir le champ codePays" time="0.11286925">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir tauxNominalMin" time="0.106625583">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir tauxNominalMax" time="0.109671625">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir montantMin" time="0.10978">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir montantMax" time="0.10831725">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir dureeMinMois" time="0.1089335">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait pré-remplir dureeMaxMois" time="0.1124515">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Mode édition (typeCredit fourni) &gt; devrait afficher le bon titre" time="0.105948875">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Validation du formulaire &gt; devrait être invalide si libelle est vide" time="0.11552425">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Validation du formulaire &gt; devrait être invalide si code est vide" time="0.10993125">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Validation du formulaire &gt; devrait être invalide si codePays est vide" time="0.109448792">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Validation du formulaire &gt; devrait être invalide si tauxNominalMin est null" time="0.109796333">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; Validation du formulaire &gt; devrait marquer tous les champs comme touchés si submit avec formulaire invalide" time="0.110703667">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; submit() &gt; devrait émettre saved avec actif=true quand submit(true)" time="0.110833083">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; submit() &gt; devrait émettre saved avec actif=false quand submit(false)" time="0.110158208">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; submit() &gt; devrait inclure codePays dans le payload" time="0.1108625">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; submit() &gt; ne devrait pas émettre si le formulaire est invalide" time="0.110589167">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; onClose() &gt; devrait émettre l&apos;événement closed" time="0.108064542">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; setError() / setLoading() &gt; setError() devrait mettre à jour errorMessage et loading=false" time="0.110797417">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; setError() / setLoading() &gt; setLoading(true) devrait mettre loading=true" time="0.109474625">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; setError() / setLoading() &gt; setLoading(false) devrait mettre loading=false" time="0.126294834">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; getFlag() &gt; devrait retourner l&apos;emoji drapeau pour SN" time="0.114407208">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; getFlag() &gt; devrait retourner l&apos;emoji drapeau pour BF" time="0.112451084">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/components/type-credit-form-dialog/type-credit-form-dialog.component.spec.ts" name="TypeCreditFormDialogComponent &gt; getFlag() &gt; devrait retourner le drapeau blanc pour un code invalide" time="0.115923125">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" timestamp="2026-06-10T10:41:06.996Z" hostname="MacBook-Pro-de-fintech.local" tests="26" failures="0" errors="0" skipped="0" time="0.926403292">
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; devrait créer le composant" time="0.195771125">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; devrait appeler getAll() au ngOnInit" time="0.039787709">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; devrait charger les items au démarrage" time="0.043465666">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; devrait mettre loading=false après le chargement" time="0.033569875">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; devrait mettre loading=false en cas d&apos;erreur de chargement" time="0.033441458">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; Gestion du dialog &gt; openCreateDialog() devrait mettre selectedItem=null et dialogVisible=true" time="0.029465375">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; Gestion du dialog &gt; openEditDialog() devrait définir selectedItem et dialogVisible=true" time="0.032604083">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; Gestion du dialog &gt; closeDialog() devrait remettre dialogVisible=false et selectedItem=null" time="0.0273475">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; onSaved() — création &gt; devrait appeler service.create si selectedItem est null" time="0.031375459">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; onSaved() — création &gt; devrait ajouter le nouvel item à la liste" time="0.028552125">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; onSaved() — création &gt; devrait fermer le dialog après succès" time="0.027606625">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; onSaved() — édition &gt; devrait appeler service.update avec l&apos;id du selectedItem" time="0.027091667">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; onSaved() — édition &gt; devrait mettre à jour l&apos;item dans la liste" time="0.024683917">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; deleteItem() &gt; devrait appeler service.delete avec l&apos;id" time="0.028486875">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; deleteItem() &gt; devrait retirer l&apos;item de la liste après suppression" time="0.025279333">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; deleteItem() &gt; devrait laisser les autres items intacts" time="0.027133458">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; deleteItem() &gt; devrait gérer une erreur de suppression sans planter" time="0.023439583">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; toggleActif() &gt; devrait mettre à jour actif optimistiquement avant la réponse serveur" time="0.02633">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; toggleActif() &gt; devrait appeler service.toggleActif avec id et nouveau statut" time="0.023723375">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; toggleActif() &gt; devrait rollback l&apos;état en cas d&apos;erreur" time="0.025585292">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; formatMontant() &gt; devrait formater en K pour les milliers" time="0.023456083">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; formatMontant() &gt; devrait formater en M pour les millions" time="0.023948625">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; formatMontant() &gt; devrait formater en Md pour les milliards" time="0.026648459">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; formatMontant() &gt; devrait afficher les valeurs brutes en dessous de 1000" time="0.022728875">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; getFlag() &gt; devrait retourner le drapeau pour SN" time="0.031466209">
+        </testcase>
+        <testcase classname="src/app/features/types-credit/pages/types-credit-list/types-credit-list.component.spec.ts" name="TypesCreditListComponent &gt; getFlag() &gt; devrait retourner le drapeau pour BF" time="0.041806375">
+        </testcase>
+    </testsuite>
+</testsuites>

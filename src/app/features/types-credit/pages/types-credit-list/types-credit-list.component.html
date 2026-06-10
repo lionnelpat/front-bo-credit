@@ -1,0 +1,120 @@
+<p-toast />
+<p-confirmDialog />
+
+<!-- Menu contextuel unique — en dehors du tableau, appendé au body pour éviter tout décalage de positionnement -->
+<p-menu #rowActionMenu [model]="actionMenuItems()" [popup]="true" appendTo="body" />
+
+<div class="tc-page">
+
+  <!-- ── En-tête ──────────────────────────────────────────────────────────── -->
+  <div class="tc-page__header">
+    <div class="tc-page__titles">
+      <h1 class="tc-page__title">Types de crédits</h1>
+      <p class="tc-page__subtitle">Gérez les types de crédits disponibles</p>
+    </div>
+    <p-button
+      label="+ Créer nouveau type"
+      (onClick)="openCreateDialog()"
+    />
+  </div>
+
+  <!-- ── Tableau ───────────────────────────────────────────────────────────── -->
+  <div class="card tc-card">
+
+    <!-- Section header avec icône -->
+    <div class="tc-card__section-header">
+      <i class="pi pi-tag tc-card__section-icon" aria-hidden="true"></i>
+      <span class="tc-card__section-title">Crédits</span>
+    </div>
+
+    <p-table
+      [value]="items()"
+      [loading]="loading()"
+      styleClass="p-datatable-sm tc-table"
+      [rowHover]="true"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Type de crédit</th>
+          <th>Pays</th>
+          <th>Taux d'intérêt (%)</th>
+          <th>Durée (mois)</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th class="tc-table__actions-col">Actions</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-item>
+        <tr>
+          <!-- Libellé + sous-info (code pays) -->
+          <td>
+            <div class="tc-cell-label">
+              <span class="tc-cell-label__main">{{ item.libelle }}</span>
+<!--              <span class="tc-cell-label__sub">{{ item.codePays }} · {{ item.code }}</span>-->
+            </div>
+          </td>
+
+          <!-- Pays -->
+          <td>
+            <div class="tc-cell-pays">
+              <span class="tc-cell-pays__flag" aria-hidden="true">{{ getFlag(item.codePays) }}</span>
+              <span class="tc-cell-pays__libelle">{{ item.libellePays }}</span>
+            </div>
+          </td>
+
+          <!-- Taux -->
+          <td>{{ item.tauxNominalMin }} - {{ item.tauxNominalMax }}</td>
+
+          <!-- Durée -->
+          <td>{{ item.dureeMinMois }} - {{ item.dureeMaxMois }}</td>
+
+          <!-- Montant -->
+          <td>{{ formatMontant(item.montantMin, item.montantMax) }}</td>
+
+          <!-- Statut toggle -->
+          <td>
+            <p-toggleswitch
+              [ngModel]="item.actif"
+              (ngModelChange)="toggleActif(item, $event)"
+              [attr.aria-label]="item.actif ? 'Désactiver' : 'Activer'"
+            />
+          </td>
+
+          <!-- Actions 3 points -->
+          <td class="tc-table__actions-col">
+            <p-button
+              icon="pi pi-ellipsis-v"
+              [text]="true"
+              severity="secondary"
+              size="small"
+              [rounded]="true"
+              [attr.aria-label]="'Actions pour ' + item.libelle"
+              (onClick)="openActionMenu($event, item, rowActionMenu)"
+            />
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="tc-table__empty">
+            <div class="tc-empty">
+              <i class="pi pi-inbox tc-empty__icon" aria-hidden="true"></i>
+              <span>Aucun type de crédit trouvé</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+</div>
+
+<!-- ── Dialog formulaire ─────────────────────────────────────────────────── -->
+<app-type-credit-form-dialog
+  [typeCredit]="selectedItem()"
+  [visible]="dialogVisible()"
+  (closed)="closeDialog()"
+  (saved)="onSaved($event)"
+/>
