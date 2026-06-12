@@ -83,10 +83,11 @@
             &.active-route {
                 font-weight: 700;
                 color: var(--primary-color);
+                background: #FFFBE6;
             }
 
             &:hover {
-                background-color: var(--surface-hover);
+                background-color: #FFFBE6;;
             }
 
             &:focus {

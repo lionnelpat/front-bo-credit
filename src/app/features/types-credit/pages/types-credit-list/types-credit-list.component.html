@@ -25,8 +25,88 @@
     <div class="tc-card__section-header">
       <i class="pi pi-tag tc-card__section-icon" aria-hidden="true"></i>
       <span class="tc-card__section-title">Crédits</span>
+      @if (totalItems() > 0) {
+        <span class="tc-card__count">{{ totalItems() }} résultat{{ totalItems() > 1 ? 's' : '' }}</span>
+      }
     </div>
 
+    <!-- ── Barre de recherche ────────────────────────────────────────────── -->
+    <form [formGroup]="searchForm" class="tc-search" novalidate>
+
+      <!-- Libellé -->
+      <div class="tc-search__field">
+        <label for="searchLibelle" class="tc-search__label">Libellé</label>
+        <div class="tc-search__input-wrap">
+          <i class="pi pi-search tc-search__icon" aria-hidden="true"></i>
+          <input
+            pInputText
+            id="searchLibelle"
+            formControlName="libelle"
+            placeholder="Rechercher par libellé..."
+            class="tc-search__input"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <!-- Pays -->
+      <div class="tc-search__field">
+        <label for="searchPays" class="tc-search__label">Pays</label>
+        <p-select
+          inputId="searchPays"
+          formControlName="codePays"
+          [options]="paysOptions()"
+          optionLabel="libelle"
+          optionValue="codePays"
+          placeholder="Tous les pays"
+          [showClear]="true"
+          styleClass="w-full"
+          aria-label="Filtrer par pays"
+        >
+          <ng-template pTemplate="selectedItem" let-pays>
+            @if (pays) {
+              <span>{{ getFlag(pays.codePays) }} {{ pays.libelle }}</span>
+            }
+          </ng-template>
+          <ng-template pTemplate="item" let-pays>
+            <span>{{ getFlag(pays.codePays) }} {{ pays.libelle }}</span>
+          </ng-template>
+        </p-select>
+      </div>
+
+      <!-- Statut -->
+      <div class="tc-search__field tc-search__field--sm">
+        <label for="searchStatut" class="tc-search__label">Statut</label>
+        <p-select
+          inputId="searchStatut"
+          formControlName="actif"
+          [options]="statutOptions"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="w-full"
+          aria-label="Filtrer par statut"
+        />
+      </div>
+
+      <!-- Reset -->
+      @if (hasActiveFilters) {
+        <div class="tc-search__field tc-search__field--action">
+          <label class="tc-search__label">&nbsp;</label>
+          <p-button
+            icon="pi pi-times"
+            label="Effacer"
+            severity="secondary"
+            [outlined]="true"
+            size="small"
+            (onClick)="resetSearch()"
+            aria-label="Effacer les filtres"
+          />
+        </div>
+      }
+
+    </form>
+
+    <!-- ── Table ─────────────────────────────────────────────────────────── -->
     <p-table
       [value]="items()"
       [loading]="loading()"
@@ -47,15 +127,12 @@
 
       <ng-template pTemplate="body" let-item>
         <tr>
-          <!-- Libellé + sous-info (code pays) -->
           <td>
             <div class="tc-cell-label">
               <span class="tc-cell-label__main">{{ item.libelle }}</span>
-<!--              <span class="tc-cell-label__sub">{{ item.codePays }} · {{ item.code }}</span>-->
             </div>
           </td>
 
-          <!-- Pays -->
           <td>
             <div class="tc-cell-pays">
               <span class="tc-cell-pays__flag" aria-hidden="true">{{ getFlag(item.codePays) }}</span>
@@ -63,16 +140,10 @@
             </div>
           </td>
 
-          <!-- Taux -->
           <td>{{ item.tauxNominalMin }} - {{ item.tauxNominalMax }}</td>
-
-          <!-- Durée -->
           <td>{{ item.dureeMinMois }} - {{ item.dureeMaxMois }}</td>
-
-          <!-- Montant -->
           <td>{{ formatMontant(item.montantMin, item.montantMax) }}</td>
 
-          <!-- Statut toggle -->
           <td>
             <p-toggleswitch
               [ngModel]="item.actif"
@@ -81,7 +152,6 @@
             />
           </td>
 
-          <!-- Actions 3 points -->
           <td class="tc-table__actions-col">
             <p-button
               icon="pi pi-ellipsis-v"
@@ -102,6 +172,15 @@
             <div class="tc-empty">
               <i class="pi pi-inbox tc-empty__icon" aria-hidden="true"></i>
               <span>Aucun type de crédit trouvé</span>
+              @if (hasActiveFilters) {
+                <p-button
+                  label="Effacer les filtres"
+                  severity="secondary"
+                  [text]="true"
+                  size="small"
+                  (onClick)="resetSearch()"
+                />
+              }
             </div>
           </td>
         </tr>

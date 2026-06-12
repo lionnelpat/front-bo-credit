@@ -32,6 +32,13 @@ export interface TypeCreditPayload {
   tauxNominalMax: number;
 }
 
+export interface TypeCreditSearchParams {
+  codePays?: string;
+  codeTypeCredit?: string;
+  libelle?: string;
+  actif?: boolean | null;
+}
+
 export interface PagedResponse<T> {
   content: T[];
   totalElements: number;
