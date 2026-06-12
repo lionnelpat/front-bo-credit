@@ -1,70 +1,158 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   inject,
   OnInit,
   signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { MenuModule } from 'primeng/menu';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { TagModule } from 'primeng/tag';
+import { InputTextModule } from 'primeng/inputtext';
+import { SelectModule } from 'primeng/select';
 import { MessageService, ConfirmationService, MenuItem } from 'primeng/api';
-import { TypeCredit, TypeCreditPayload } from '../../models/type-credit.model';
+import { TypeCredit, TypeCreditPayload, TypeCreditSearchParams } from '../../models/type-credit.model';
 import { TypesCreditService } from '../../../../core/services/types-credit/types-credit.service';
 import { TypeCreditFormDialogComponent } from '../../components/type-credit-form-dialog/type-credit-form-dialog.component';
+import { PaysService, Pays } from '@/app/core/services/pays/pays.service';
 import { getFlagEmoji } from '@/app/shared/utils/flag.utils';
+
+interface StatutOption {
+  label: string;
+  value: boolean | null;
+}
 
 @Component({
   selector: 'app-types-credit-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
   imports: [
     FormsModule,
+    ReactiveFormsModule,
     ButtonModule,
     TableModule,
     ToggleSwitchModule,
     MenuModule,
     ToastModule,
     ConfirmDialogModule,
-    TagModule,
-    TypeCreditFormDialogComponent
+    InputTextModule,
+    SelectModule,
+    TypeCreditFormDialogComponent,
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './types-credit-list.component.html',
   styleUrl: './types-credit-list.component.scss',
-  standalone: true
 })
 export class TypesCreditListComponent implements OnInit {
-  private readonly service = inject(TypesCreditService);
+  private readonly service      = inject(TypesCreditService);
+  private readonly paysService  = inject(PaysService);
   private readonly messageService = inject(MessageService);
   private readonly confirmationService = inject(ConfirmationService);
+  private readonly destroyRef   = inject(DestroyRef);
 
-  readonly items = signal<TypeCredit[]>([]);
-  readonly loading = signal(true);
-  readonly dialogVisible = signal(false);
-  readonly selectedItem = signal<TypeCredit | null>(null);
+  // ── État liste ─────────────────────────────────────────────────────────────
+  readonly items        = signal<TypeCredit[]>([]);
+  readonly loading      = signal(true);
+  readonly totalItems   = signal(0);
 
-  // Menu actions 3 points
+  // ── Dialog ─────────────────────────────────────────────────────────────────
+  readonly dialogVisible  = signal(false);
+  readonly selectedItem   = signal<TypeCredit | null>(null);
+  readonly formDialog     = viewChild(TypeCreditFormDialogComponent);
+
+  // ── Menu actions ───────────────────────────────────────────────────────────
   readonly actionMenuItems = signal<MenuItem[]>([]);
   private _currentActionItem: TypeCredit | null = null;
 
-  readonly formDialog = viewChild(TypeCreditFormDialogComponent);
+  // ── Recherche ──────────────────────────────────────────────────────────────
+  readonly paysOptions = signal<Pays[]>([]);
 
+  readonly statutOptions: StatutOption[] = [
+    { label: 'Tous',     value: null },
+    { label: 'Actifs',   value: true },
+    { label: 'Inactifs', value: false },
+  ];
+
+  readonly searchForm = new FormGroup({
+    libelle:       new FormControl('',   { nonNullable: true }),
+    codePays:      new FormControl('',   { nonNullable: true }),
+    actif:         new FormControl<boolean | null>(null),
+  });
+
+  // ── Init ───────────────────────────────────────────────────────────────────
   ngOnInit(): void {
-    this.loadAll();
+    this._loadPays();
+    this._initSearch();
   }
 
-  loadAll(): void {
-    this.loading.set(true);
-    this.service.getAll().subscribe({
+  private _loadPays(): void {
+    this.paysService.getAll().subscribe({
+      next: (list) => this.paysOptions.set(list),
+    });
+  }
+
+  private _initSearch(): void {
+    this.searchForm.valueChanges.pipe(
+      debounceTime(350),
+      distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b)),
+      switchMap((values) => {
+        this.loading.set(true);
+        return this.service.search(this._buildParams(values));
+      }),
+      takeUntilDestroyed(this.destroyRef),
+    ).subscribe({
       next: (page) => {
         this.items.set(page.content);
+        this.totalItems.set(page.totalElements);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loading.set(false);
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Erreur',
+          detail: 'Impossible de charger les types de crédit',
+        });
+      },
+    });
+
+    // Déclencher la recherche initiale (chargement de la liste complète)
+    this.searchForm.updateValueAndValidity({ emitEvent: true });
+  }
+
+  private _buildParams(values: Partial<{ libelle: string; codePays: string; actif: boolean | null }>): TypeCreditSearchParams {
+    return {
+      libelle:  values.libelle  || undefined,
+      codePays: values.codePays || undefined,
+      actif:    values.actif    ?? undefined,
+    };
+  }
+
+  resetSearch(): void {
+    this.searchForm.reset({ libelle: '', codePays: '', actif: null });
+  }
+
+  get hasActiveFilters(): boolean {
+    const v = this.searchForm.getRawValue();
+    return !!(v.libelle || v.codePays || v.actif !== null);
+  }
+
+  // ── Chargement direct (sans filtre) ────────────────────────────────────────
+  loadAll(): void {
+    this.loading.set(true);
+    this.service.search({}).subscribe({
+      next: (page) => {
+        this.items.set(page.content);
+        this.totalItems.set(page.totalElements);
         this.loading.set(false);
       },
       error: () => {
@@ -78,6 +166,7 @@ export class TypesCreditListComponent implements OnInit {
     });
   }
 
+  // ── Dialog ─────────────────────────────────────────────────────────────────
   openCreateDialog(): void {
     this.selectedItem.set(null);
     this.dialogVisible.set(true);
@@ -119,17 +208,18 @@ export class TypesCreditListComponent implements OnInit {
           );
         } else {
           this.items.update((list) => [...list, result]);
+          this.totalItems.update((n) => n + 1);
         }
         this.closeDialog();
       },
       error: (err: HttpErrorResponse) => {
-        const message =
-          err.error?.message ?? 'Une erreur inattendue s\'est produite';
+        const message = err.error?.message ?? 'Une erreur inattendue s\'est produite';
         dialog?.setError(message);
       },
     });
   }
 
+  // ── Menu contextuel ────────────────────────────────────────────────────────
   openActionMenu(event: Event, item: TypeCredit, menu: any): void {
     this._currentActionItem = item;
     this.actionMenuItems.set([
@@ -164,6 +254,7 @@ export class TypesCreditListComponent implements OnInit {
     this.service.delete(item.id).subscribe({
       next: () => {
         this.items.update((list) => list.filter((t) => t.id !== item.id));
+        this.totalItems.update((n) => Math.max(0, n - 1));
         this.messageService.add({
           severity: 'success',
           summary: 'Supprimé',
@@ -171,8 +262,7 @@ export class TypesCreditListComponent implements OnInit {
         });
       },
       error: (err: HttpErrorResponse) => {
-        const message =
-          err.error?.message ?? 'Impossible de supprimer ce type de crédit';
+        const message = err.error?.message ?? 'Impossible de supprimer ce type de crédit';
         this.messageService.add({
           severity: 'error',
           summary: 'Erreur',
@@ -182,8 +272,8 @@ export class TypesCreditListComponent implements OnInit {
     });
   }
 
+  // ── Toggle statut ──────────────────────────────────────────────────────────
   toggleActif(item: TypeCredit, newValue: boolean): void {
-    // Optimistic update
     this.items.update((list) =>
       list.map((t) => (t.id === item.id ? { ...t, actif: newValue } : t))
     );
@@ -192,16 +282,14 @@ export class TypesCreditListComponent implements OnInit {
         this.messageService.add({
           severity: 'success',
           summary: newValue ? 'Activation' : 'Désactivation',
-          detail: `Type de crédit ${ newValue ? 'activé' :'désactivé'}  avec success ?`,
+          detail: `Type de crédit ${newValue ? 'activé' : 'désactivé'} avec succès`,
         });
       },
       error: (err: HttpErrorResponse) => {
-        // Rollback on error
         this.items.update((list) =>
           list.map((t) => (t.id === item.id ? { ...t, actif: !newValue } : t))
         );
-        const message =
-          err.error?.message ?? 'Impossible de modifier le statut';
+        const message = err.error?.message ?? 'Impossible de modifier le statut';
         this.messageService.add({
           severity: 'error',
           summary: 'Erreur',
@@ -211,6 +299,7 @@ export class TypesCreditListComponent implements OnInit {
     });
   }
 
+  // ── Helpers ────────────────────────────────────────────────────────────────
   getFlag(codePays: string): string {
     return getFlagEmoji(codePays);
   }
@@ -218,8 +307,8 @@ export class TypesCreditListComponent implements OnInit {
   formatMontant(min: number, max: number): string {
     const fmt = (n: number): string => {
       if (n >= 1_000_000_000) return `${n / 1_000_000_000}Md`;
-      if (n >= 1_000_000) return `${n / 1_000_000}M`;
-      if (n >= 1_000) return `${n / 1_000}K`;
+      if (n >= 1_000_000)     return `${n / 1_000_000}M`;
+      if (n >= 1_000)         return `${n / 1_000}K`;
       return `${n}`;
     };
     return `${fmt(min)} - ${fmt(max)}`;

@@ -7,6 +7,7 @@ import {
   PagedResponse,
   TypeCredit,
   TypeCreditPayload,
+  TypeCreditSearchParams,
 } from '../../../features/types-credit/models/type-credit.model';
 
 @Injectable({ providedIn: 'root' })
@@ -14,9 +15,27 @@ export class TypesCreditService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.apiBaseUrl}/types-credit`;
 
+  /** Charge tous les types de crédit (sans filtre). */
   getAll(): Observable<PagedResponse<TypeCredit>> {
+    return this.search({});
+  }
+
+  /**
+   * Recherche avec filtres optionnels.
+   * Les paramètres undefined/null ne sont pas envoyés.
+   */
+  search(params: TypeCreditSearchParams): Observable<PagedResponse<TypeCredit>> {
+    let httpParams = new HttpParams();
+
+    if (params.codePays)        httpParams = httpParams.set('codePays',        params.codePays);
+    if (params.codeTypeCredit)  httpParams = httpParams.set('codeTypeCredit',  params.codeTypeCredit);
+    if (params.libelle)         httpParams = httpParams.set('libelle',         params.libelle);
+    if (params.actif !== undefined && params.actif !== null) {
+      httpParams = httpParams.set('actif', String(params.actif));
+    }
+
     return this.http
-      .get<ApiResponse<PagedResponse<TypeCredit>>>(this.baseUrl)
+      .get<ApiResponse<PagedResponse<TypeCredit>>>(this.baseUrl, { params: httpParams })
       .pipe(map((res) => res.data));
   }
 
