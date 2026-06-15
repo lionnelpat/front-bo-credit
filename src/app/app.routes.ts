@@ -26,6 +26,13 @@ export const routes: Routes = [
             (m) => m.TYPES_CREDIT_ROUTES
           ),
       },
+      {
+        path: 'credits',
+        loadChildren: () =>
+          import('./features/credits/credits.routes').then(
+            (m) => m.CREDITS_ROUTES
+          ),
+      },
       { path: 'pages', loadChildren: () => import('./pages/pages.routes') }
     ]
   },

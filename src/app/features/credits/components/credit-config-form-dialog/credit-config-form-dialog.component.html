@@ -1,0 +1,234 @@
+<p-dialog
+  [visible]="visible()"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '680px', maxWidth: '95vw' }"
+  (onHide)="close()"
+>
+  <ng-template pTemplate="header">
+    <div class="ccf-header">
+      @if (isEditMode) {
+        <div class="ccf-header__title">
+          <code class="ccf-header__code">{{ creditConfig()?.code }}</code>
+          <span>{{ creditConfig()?.libelle }}</span>
+        </div>
+        <p class="ccf-header__sub">Modifiez le paramétrage de ce crédit</p>
+      } @else {
+        <div class="ccf-header__title">Nouveau crédit</div>
+        <p class="ccf-header__sub">Remplissez les informations du crédit</p>
+      }
+    </div>
+  </ng-template>
+
+  <form [formGroup]="form" class="ccf-form" novalidate>
+
+    @if (errorMessage()) {
+      <div class="ccf-form__error" role="alert">
+        <i class="pi pi-exclamation-circle"></i> {{ errorMessage() }}
+      </div>
+    }
+
+    <!-- ── Pays ──────────────────────────────────────────────────────────── -->
+    <div class="ccf-form__field">
+      <label for="ccfPays" class="ccf-form__label">
+        Pays <span class="ccf-form__required">*</span>
+      </label>
+      <p-select
+        inputId="ccfPays"
+        formControlName="codePays"
+        [options]="paysOptions()"
+        optionLabel="libelle"
+        optionValue="codePays"
+        placeholder="Sélectionner un pays"
+        [showClear]="true"
+        styleClass="w-full"
+        [class.ng-invalid]="form.get('codePays')?.invalid && form.get('codePays')?.touched"
+      >
+        <ng-template pTemplate="selectedItem" let-p>
+          @if (p) { <span>{{ getFlag(p.codePays) }} {{ p.libelle }}</span> }
+        </ng-template>
+        <ng-template pTemplate="item" let-p>
+          <span>{{ getFlag(p.codePays) }} {{ p.libelle }}</span>
+        </ng-template>
+      </p-select>
+      @if (form.get('codePays')?.invalid && form.get('codePays')?.touched) {
+        <small class="ccf-form__hint-error">Le pays est obligatoire</small>
+      }
+    </div>
+
+    <!-- ── Crédit (catalogue) — création uniquement ───────────────────────── -->
+    @if (!isEditMode) {
+      <div class="ccf-form__field">
+        <label for="ccfCredit" class="ccf-form__label">
+          Crédit <span class="ccf-form__required">*</span>
+        </label>
+        <div class="ccf-form__credit-row">
+          <p-select
+            inputId="ccfCredit"
+            formControlName="creditId"
+            [options]="catalogueOptions()"
+            optionLabel="libelle"
+            optionValue="id"
+            placeholder="Sélectionner un crédit"
+            [showClear]="true"
+            [filter]="true"
+            filterPlaceholder="Rechercher..."
+            styleClass="ccf-form__credit-select"
+            [class.ng-invalid]="form.get('creditId')?.invalid && form.get('creditId')?.touched"
+          >
+            <ng-template pTemplate="item" let-c>
+              <div class="ccf-catalogue-item">
+                <code class="ccf-catalogue-item__code">{{ c.code }}</code>
+                <span>{{ c.libelle }}</span>
+              </div>
+            </ng-template>
+          </p-select>
+
+          <!-- Bouton sync catalogue -->
+          <p-button
+            icon="pi pi-refresh"
+            severity="secondary"
+            [outlined]="true"
+            [loading]="syncing()"
+            [rounded]="true"
+            (onClick)="syncCatalogue()"
+            aria-label="Synchroniser le catalogue"
+            pTooltip="Synchroniser depuis Amplitude"
+            tooltipPosition="top"
+          />
+        </div>
+        @if (form.get('creditId')?.invalid && form.get('creditId')?.touched) {
+          <small class="ccf-form__hint-error">Le crédit est obligatoire</small>
+        }
+      </div>
+    }
+
+    <!-- ── Libellé ──────────────────────────────────────────────────────── -->
+    <div class="ccf-form__field">
+      <label for="ccfLibelle" class="ccf-form__label">Libellé</label>
+      <input
+        pInputText
+        id="ccfLibelle"
+        formControlName="libelle"
+        placeholder="Nom du produit crédit..."
+        style="width:100%"
+      />
+    </div>
+
+    <!-- ── Type de crédit ─────────────────────────────────────────────────── -->
+    <div class="ccf-form__field">
+      <label for="ccfTypeCredit" class="ccf-form__label">Type de crédit</label>
+      <p-select
+        inputId="ccfTypeCredit"
+        formControlName="typeCreditId"
+        [options]="typesOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Sélectionner un type"
+        [showClear]="true"
+        [filter]="true"
+        filterPlaceholder="Rechercher..."
+        styleClass="w-full"
+      />
+    </div>
+
+    <!-- ── Description ───────────────────────────────────────────────────── -->
+    <div class="ccf-form__field">
+      <label for="ccfDesc" class="ccf-form__label">Description</label>
+      <textarea
+        pTextarea
+        id="ccfDesc"
+        formControlName="description"
+        placeholder="Description du crédit..."
+        rows="2"
+        style="width:100%; resize:vertical"
+      ></textarea>
+    </div>
+
+    <!-- ── Méthode de calcul ──────────────────────────────────────────────── -->
+    <div class="ccf-form__field">
+      <label for="ccfMethode" class="ccf-form__label">Méthode de calcul</label>
+      <p-select
+        inputId="ccfMethode"
+        formControlName="methodeCalcul"
+        [options]="methodeOptions"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Sélectionner"
+        [showClear]="true"
+        styleClass="w-full"
+      />
+    </div>
+
+    <p-divider />
+
+    <!-- ── Paramètres financiers ──────────────────────────────────────────── -->
+    <div class="ccf-form__section">Paramètres financiers</div>
+    <div class="ccf-form__row">
+      <div class="ccf-form__field">
+        <label for="ccfMontantMin" class="ccf-form__label">Montant min. (FCFA)</label>
+        <p-inputnumber inputId="ccfMontantMin" formControlName="montantMin"
+          [min]="0" [useGrouping]="true" locale="fr-FR" styleClass="w-full" placeholder="0" />
+      </div>
+      <div class="ccf-form__field">
+        <label for="ccfMontantMax" class="ccf-form__label">Montant max. (FCFA)</label>
+        <p-inputnumber inputId="ccfMontantMax" formControlName="montantMax"
+          [min]="0" [useGrouping]="true" locale="fr-FR" styleClass="w-full" placeholder="0" />
+      </div>
+    </div>
+
+    <div class="ccf-form__row ccf-form__row--3">
+      <div class="ccf-form__field">
+        <label for="ccfTauxMin" class="ccf-form__label">Taux min. (%)</label>
+        <p-inputnumber inputId="ccfTauxMin" formControlName="tauxMin"
+          [min]="0" [maxFractionDigits]="2" suffix=" %" styleClass="w-full" placeholder="0.00" />
+      </div>
+      <div class="ccf-form__field">
+        <label for="ccfTauxMax" class="ccf-form__label">Taux max. (%)</label>
+        <p-inputnumber inputId="ccfTauxMax" formControlName="tauxMax"
+          [min]="0" [maxFractionDigits]="2" suffix=" %" styleClass="w-full" placeholder="0.00" />
+      </div>
+      <div class="ccf-form__field">
+        <label for="ccfTauxStd" class="ccf-form__label">Taux standard (%)</label>
+        <p-inputnumber inputId="ccfTauxStd" formControlName="tauxStandard"
+          [min]="0" [maxFractionDigits]="2" suffix=" %" styleClass="w-full" placeholder="0.00" />
+      </div>
+    </div>
+
+    <p-divider />
+
+    <!-- ── Durée ──────────────────────────────────────────────────────────── -->
+    <div class="ccf-form__section">Durée</div>
+    <div class="ccf-form__row">
+      <div class="ccf-form__field">
+        <label for="ccfDureeMin" class="ccf-form__label">Durée min. (mois)</label>
+        <p-inputnumber inputId="ccfDureeMin" formControlName="dureeMin"
+          [min]="1" [showButtons]="true" styleClass="w-full" placeholder="1" />
+      </div>
+      <div class="ccf-form__field">
+        <label for="ccfDureeMax" class="ccf-form__label">Durée max. (mois)</label>
+        <p-inputnumber inputId="ccfDureeMax" formControlName="dureeMax"
+          [min]="1" [showButtons]="true" styleClass="w-full" placeholder="12" />
+      </div>
+    </div>
+
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="ccf-footer">
+      <p-button label="Annuler" severity="secondary" [outlined]="true"
+        (onClick)="close()" [disabled]="saving() || activating()" />
+      <p-button
+        [label]="isEditMode ? 'Enregistrer' : 'Créer sans activer'"
+        severity="secondary"
+        [loading]="saving()" [disabled]="activating()"
+        (onClick)="submit(false)" />
+      <p-button
+        [label]="isEditMode ? 'Enregistrer et activer' : 'Créer et activer'"
+        [loading]="activating()" [disabled]="saving()"
+        (onClick)="submit(true)" />
+    </div>
+  </ng-template>
+</p-dialog>

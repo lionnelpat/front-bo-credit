@@ -1,0 +1,117 @@
+.ccf-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-color);
+  }
+
+  &__code {
+    font-family: monospace;
+    font-size: 0.875rem;
+    background: var(--surface-100);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    color: var(--text-color-secondary);
+  }
+
+  &__sub {
+    font-size: 0.8125rem;
+    color: var(--text-color-secondary);
+    margin: 0;
+  }
+}
+
+.ccf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--red-50, #fef2f2);
+    border: 1px solid var(--red-200, #fecaca);
+    border-radius: 6px;
+    color: var(--red-700, #b91c1c);
+    font-size: 0.875rem;
+  }
+
+  &__section {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: -0.25rem;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+
+    &--3 { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    &--half { max-width: calc(50% - 0.5rem); }
+  }
+
+  &__label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-color-secondary);
+  }
+
+  &__required { color: var(--red-500); }
+
+  &__hint-error {
+    color: var(--red-500);
+    font-size: 0.75rem;
+  }
+
+  &__credit-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  &__credit-select {
+    flex: 1;
+  }
+}
+
+.ccf-catalogue-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &__code {
+    font-family: monospace;
+    font-size: 0.75rem;
+    background: var(--surface-100);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    color: var(--text-color-secondary);
+    white-space: nowrap;
+  }
+}
+
+.ccf-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

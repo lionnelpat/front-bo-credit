@@ -30,9 +30,9 @@ export class AppMenuComponent implements OnInit {
       {
         label: '',
         items: [
-          { label: 'Type Credit', icon: 'pi pi-fw pi-folder', routerLink: ['/types-credit'] },
-          // { label: 'Demandes', icon: 'pi pi-fw pi-file-plus', routerLink: ['/credit/demandes'] },
-          // { label: 'Décisions', icon: 'pi pi-fw pi-check-circle', routerLink: ['/credit/decisions'] },
+          { label: 'Types crédits', icon: 'pi pi-fw pi-folder',      routerLink: ['/types-credit'] },
+          { label: 'Crédits',      icon: 'pi pi-fw pi-credit-card', routerLink: ['/credits'] },
+          { label: 'Conventions',      icon: 'pi pi-fw pi-file', routerLink: ['/conventions'] },
         ]
       },
       {
