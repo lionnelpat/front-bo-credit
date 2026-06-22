@@ -1,0 +1,210 @@
+<p-toast />
+
+<p-menu #rowActionMenu [model]="actionMenuItems()" [popup]="true" appendTo="body" />
+
+<div class="cv-page">
+
+  <!-- ── En-tête ──────────────────────────────────────────────────────────── -->
+  <div class="cv-page__header">
+    <div class="cv-page__titles">
+      <h1 class="cv-page__title">Conventions employeurs</h1>
+      <p class="cv-page__subtitle">Gérez les conventions de financement par employeur</p>
+    </div>
+    <p-button label="Créer une convention" icon="pi pi-plus" (onClick)="openCreateForm()" />
+  </div>
+
+  <!-- ── Card tableau ──────────────────────────────────────────────────────── -->
+  <div class="card cv-card">
+
+    <!-- ── Toolbar recherche + filtres ─────────────────────────────────────── -->
+    <form [formGroup]="searchForm" class="cv-toolbar" novalidate>
+
+      <div class="cv-toolbar__left">
+        <i class="pi pi-file-text cv-toolbar__icon" aria-hidden="true"></i>
+        <span class="cv-toolbar__title">Conventions</span>
+        @if (totalItems() > 0) {
+          <span class="cv-toolbar__count">
+            {{ totalItems() }} résultat{{ totalItems() > 1 ? 's' : '' }}
+          </span>
+        }
+      </div>
+
+      <div class="cv-toolbar__right">
+        <div class="cv-search-wrap">
+          <i class="pi pi-search cv-search-wrap__icon" aria-hidden="true"></i>
+          <input
+            pInputText
+            formControlName="q"
+            placeholder="Rechercher par raison sociale, indice, crédit..."
+            class="cv-search-wrap__input"
+            autocomplete="off"
+            aria-label="Rechercher une convention"
+          />
+        </div>
+
+        <p-select
+          formControlName="typeEmployeur"
+          [options]="typeEmployeurOptions"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="cv-toolbar__select"
+          aria-label="Filtrer par type d'employeur"
+        />
+
+        <p-select
+          formControlName="statut"
+          [options]="statutOptions"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="cv-toolbar__select"
+          aria-label="Filtrer par statut"
+        />
+
+        @if (hasActiveFilters) {
+          <p-button
+            icon="pi pi-times"
+            label="Effacer"
+            severity="secondary"
+            [outlined]="true"
+            size="small"
+            (onClick)="resetSearch()"
+            aria-label="Effacer les filtres"
+          />
+        }
+      </div>
+
+    </form>
+
+    <!-- ── Table ───────────────────────────────────────────────────────────── -->
+    <p-table
+      [value]="items()"
+      [loading]="loading()"
+      styleClass="p-datatable-sm cv-table"
+      [rowHover]="true"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Raison sociale</th>
+          <th>Indice client</th>
+          <th>Type employeur</th>
+          <th>Crédit</th>
+          <th>Validité</th>
+          <th>Statut</th>
+          <th class="cv-table__actions-col">Actions</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-item>
+        <tr class="cv-table__row">
+
+          <!-- Raison sociale -->
+          <td>
+            <button
+              class="cv-cell-name"
+              (click)="openDetail(item)"
+              [attr.aria-label]="'Voir le détail de la convention ' + item.raisonSociale"
+            >
+              {{ item.raisonSociale }}
+            </button>
+          </td>
+
+          <!-- Indice -->
+          <td><code class="cv-code">{{ item.indiceClient }}</code></td>
+
+          <!-- Type employeur -->
+          <td>
+            <span class="cv-badge-type">{{ typeEmployeurLabel(item.typeEmployeur) }}</span>
+          </td>
+
+          <!-- Crédit -->
+          <td><code class="cv-code">{{ item.creditCode }}</code></td>
+
+          <!-- Validité -->
+          <td class="cv-cell-date">
+            <span>{{ item.dateDebutValidite | date:'dd/MM/yyyy' }}</span>
+            @if (item.dateFinValidite) {
+              <span class="cv-cell-date__sep">→</span>
+              <span>{{ item.dateFinValidite | date:'dd/MM/yyyy' }}</span>
+            } @else {
+              <span class="cv-cell-date__open" pTooltip="Sans limite de durée">∞</span>
+            }
+          </td>
+
+          <!-- Statut -->
+          <td>
+            <p-tag
+              [value]="statutLabel(item.statut)"
+              [severity]="statutSeverity(item.statut)"
+            />
+          </td>
+
+          <!-- Actions -->
+          <td class="cv-table__actions-col">
+            <p-button
+              icon="pi pi-ellipsis-v"
+              [text]="true"
+              severity="secondary"
+              size="small"
+              [rounded]="true"
+              [attr.aria-label]="'Actions pour ' + item.raisonSociale"
+              (onClick)="openActionMenu($event, item, rowActionMenu)"
+            />
+          </td>
+
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="cv-table__empty">
+            <div class="cv-empty">
+              <i class="pi pi-file-text cv-empty__icon" aria-hidden="true"></i>
+              <span>Aucune convention enregistrée</span>
+              @if (hasActiveFilters) {
+                <p-button label="Effacer les filtres" severity="secondary"
+                  [text]="true" size="small" (onClick)="resetSearch()" />
+              } @else {
+                <p-button label="Créer une convention" severity="secondary"
+                  [outlined]="true" size="small" (onClick)="openCreateForm()" />
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    <!-- ── Pagination ──────────────────────────────────────────────────────── -->
+    @if (totalItems() > 0) {
+      <div class="cv-paginator-bar">
+        <span class="cv-paginator-bar__info">
+          {{ pageStart() }}–{{ pageEnd() }} sur {{ totalItems() }} convention{{ totalItems() > 1 ? 's' : '' }}
+        </span>
+        <p-paginator
+          [rows]="pageSize()"
+          [totalRecords]="totalItems()"
+          [first]="page() * pageSize()"
+          [rowsPerPageOptions]="[10, 20, 50]"
+          (onPageChange)="onPageChange($event)"
+          styleClass="cv-paginator"
+        />
+      </div>
+    }
+
+  </div>
+</div>
+
+<!-- ── Dialog détail ─────────────────────────────────────────────────────────── -->
+<app-convention-detail-dialog
+  [convention]="detailConvention()"
+  [visible]="detailVisible()"
+  (closed)="closeDetail()"
+  (editRequested)="openEditFromDetail($event)"
+/>
+
+<!-- ── Dialog formulaire ────────────────────────────────────────────────────── -->
+<app-convention-form-dialog
+  [convention]="selectedConvention()"
+  [visible]="formVisible()"
+  (closed)="closeForm()"
+  (saved)="onSaved($event)"
+/>

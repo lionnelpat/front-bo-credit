@@ -1,0 +1,248 @@
+// ── Page layout ───────────────────────────────────────────────────────────────
+.cv-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: var(--text-color-secondary);
+    margin: 0;
+  }
+}
+
+// ── Card ──────────────────────────────────────────────────────────────────────
+.cv-card {
+  padding: 1.5rem !important;
+}
+
+// ── Toolbar ───────────────────────────────────────────────────────────────────
+.cv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+
+  &__icon {
+    color: var(--primary-color);
+    font-size: 1rem;
+    border: 1px solid #fff6e6;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: #fff6e6;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  &__count {
+    font-size: 0.8125rem;
+    color: var(--text-color-secondary);
+    background: var(--surface-100);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  &__select { width: 180px; }
+}
+
+// ── Champ de recherche ────────────────────────────────────────────────────────
+.cv-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &__icon {
+    position: absolute;
+    left: 0.65rem;
+    color: var(--text-color-secondary);
+    font-size: 0.875rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__input {
+    padding-left: 2rem !important;
+    width: 240px;
+  }
+}
+
+// ── Table ─────────────────────────────────────────────────────────────────────
+.cv-table {
+  &__actions-col {
+    width: 4rem;
+    text-align: center;
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 3rem 0 !important;
+  }
+
+  &__row { cursor: default; }
+}
+
+// ── Cellules ──────────────────────────────────────────────────────────────────
+.cv-cell-name {
+  font-weight: 500;
+  color: var(--text-color);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  text-align: left;
+
+  &:hover { color: var(--primary-color); text-decoration: underline; }
+}
+
+.cv-cell-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+
+.cv-cell-date {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+
+  &__sep  { color: var(--text-color-secondary); }
+  &__open { color: var(--primary-color); font-size: 1rem; font-weight: 700; cursor: default; }
+}
+
+.cv-code {
+  font-family: monospace;
+  font-size: 0.8125rem;
+  background: var(--surface-100);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: var(--text-color);
+}
+
+// ── Badge type employeur ─────────────────────────────────────────────────────
+.cv-badge-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  white-space: nowrap;
+}
+
+// ── Empty state ───────────────────────────────────────────────────────────────
+.cv-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-color-secondary);
+
+  &__icon {
+    font-size: 2.5rem;
+    opacity: 0.4;
+  }
+}
+
+// ── Paginator ─────────────────────────────────────────────────────────────────
+.cv-paginator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--surface-200);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  &__info {
+    font-size: 0.8125rem;
+    color: var(--text-color-secondary);
+    white-space: nowrap;
+  }
+
+}
+
+.cv-paginator {
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+::ng-deep .cv-paginator {
+  .p-paginator-page,
+  .p-paginator-first,
+  .p-paginator-prev,
+  .p-paginator-next,
+  .p-paginator-last {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    color: #fefefe;
+    background-color: #F7A901;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 0.85; }
+    &:disabled { opacity: 0.35; cursor: not-allowed; }
+  }
+
+  .p-paginator-page-selected {
+    background-color: #F7A901;
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+// ── Menu items colorés ────────────────────────────────────────────────────────
+::ng-deep {
+  .danger-item  a { color: var(--red-500)    !important; .p-menuitem-icon { color: var(--red-500)    !important; } }
+  .warn-item    a { color: var(--orange-500) !important; .p-menuitem-icon { color: var(--orange-500) !important; } }
+  .success-item a { color: var(--green-600)  !important; .p-menuitem-icon { color: var(--green-600)  !important; } }
+}

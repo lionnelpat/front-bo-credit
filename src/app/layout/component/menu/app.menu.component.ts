@@ -23,16 +23,20 @@ export class AppMenuComponent implements OnInit {
   ngOnInit() {
     this.model = [
       {
+        label: 'Pilotage',
         items: [
-          { label: 'Tableau de bord', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard'] }
+          { label: 'Tableau de bord', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard'] },
+          { label: 'Simulations', icon: 'pi pi-fw pi-home', routerLink: ['/simulations'] },
+          { label: 'Leads / Prospects', icon: 'pi pi-fw pi-home', routerLink: ['/leads'] },
         ]
       },
       {
-        label: '',
+        label: 'Administration',
         items: [
+          { label: 'Conventions',      icon: 'pi pi-fw pi-file', routerLink: ['/conventions'] },
           { label: 'Types crédits', icon: 'pi pi-fw pi-folder',      routerLink: ['/types-credit'] },
           { label: 'Crédits',      icon: 'pi pi-fw pi-credit-card', routerLink: ['/credits'] },
-          { label: 'Conventions',      icon: 'pi pi-fw pi-file', routerLink: ['/conventions'] },
+
         ]
       },
       {

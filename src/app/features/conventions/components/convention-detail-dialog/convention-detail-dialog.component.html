@@ -1,0 +1,163 @@
+<p-dialog
+  [visible]="visible()"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '780px', maxWidth: '95vw' }"
+  (onHide)="close()"
+>
+
+  <!-- ── En-tête ─────────────────────────────────────────────────────────────── -->
+  <ng-template pTemplate="header">
+    @if (convention(); as cv) {
+      <div class="cvd-header">
+        <div class="cvd-header__main">
+          <span class="cvd-header__name">{{ cv.raisonSociale }}</span>
+          <p-tag
+            [value]="statutLabel(cv.statut)"
+            [severity]="statutSeverity(cv.statut)"
+            styleClass="cvd-header__tag"
+          />
+        </div>
+        <p class="cvd-header__sub">
+          <code class="cvd-code">{{ cv.indiceClient }}</code>
+          @if (cv.secteurActivite) {
+            <span class="cvd-sep">·</span>
+            <span>{{ cv.secteurActivite }}</span>
+          }
+          <span class="cvd-sep">·</span>
+          <span>{{ typeEmployeurLabel(cv.typeEmployeur) }}</span>
+        </p>
+      </div>
+    }
+  </ng-template>
+
+  @if (convention(); as cv) {
+    <div class="cvd-body">
+
+      <!-- ── Avertissement taux ──────────────────────────────────────────────── -->
+      @if (cv.avertissementTaux) {
+        <div class="cvd-alert cvd-alert--warn" role="alert">
+          <i class="pi pi-exclamation-triangle"></i>
+          {{ cv.messageAvertissement ?? 'Le taux HT dépasse le taux standard du crédit.' }}
+        </div>
+      }
+
+      <!-- ── Crédit associé ─────────────────────────────────────────────────── -->
+      <div class="cvd-section-title">Crédit associé</div>
+      <div class="cvd-grid cvd-grid--3">
+        <div class="cvd-field">
+          <span class="cvd-field__label">Code crédit</span>
+          <code class="cvd-code cvd-field__value">{{ cv.creditCode }}</code>
+        </div>
+        <div class="cvd-field cvd-field--span2">
+          <span class="cvd-field__label">Libellé</span>
+          <span class="cvd-field__value">{{ cv.creditLibelle }}</span>
+        </div>
+      </div>
+
+      <p-divider />
+
+      <!-- ── Conditions financières ─────────────────────────────────────────── -->
+      <div class="cvd-section-title">Conditions financières</div>
+      <div class="cvd-grid cvd-grid--3">
+        <div class="cvd-field">
+          <span class="cvd-field__label">Taux HT</span>
+          <span class="cvd-field__value cvd-field__value--num">{{ formatPercent(cv.tauxHt) }}</span>
+        </div>
+        <div class="cvd-field">
+          <span class="cvd-field__label">Montant financement</span>
+          <span class="cvd-field__value cvd-field__value--num">{{ formatAmount(cv.financement) }}</span>
+        </div>
+        <div class="cvd-field">
+          <span class="cvd-field__label">Frais de dossier</span>
+          <span class="cvd-field__value cvd-field__value--num">{{ formatAmount(cv.fraisDossier) }}</span>
+        </div>
+        <div class="cvd-field">
+          <span class="cvd-field__label">Apport</span>
+          <span class="cvd-field__value cvd-field__value--num">{{ formatPercent(cv.apport) }}</span>
+        </div>
+        <div class="cvd-field">
+          <span class="cvd-field__label">Quotité</span>
+          <span class="cvd-field__value cvd-field__value--num">{{ formatPercent(cv.quotite) }}</span>
+        </div>
+      </div>
+
+      <p-divider />
+
+      <!-- ── Durée ──────────────────────────────────────────────────────────── -->
+      <div class="cvd-section-title">Durée</div>
+      <div class="cvd-grid cvd-grid--3">
+        <div class="cvd-field">
+          <span class="cvd-field__label">Durée minimum</span>
+          <span class="cvd-field__value cvd-field__value--num">{{ cv.dureeMin }} mois</span>
+        </div>
+        <div class="cvd-field">
+          <span class="cvd-field__label">Durée maximum</span>
+          <span class="cvd-field__value cvd-field__value--num">{{ cv.dureeMax }} mois</span>
+        </div>
+      </div>
+
+      <p-divider />
+
+      <!-- ── Validité ───────────────────────────────────────────────────────── -->
+      <div class="cvd-section-title">Période de validité</div>
+      <div class="cvd-grid cvd-grid--3">
+        <div class="cvd-field">
+          <span class="cvd-field__label">Date de début</span>
+          <span class="cvd-field__value">{{ cv.dateDebutValidite | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="cvd-field">
+          <span class="cvd-field__label">Date de fin</span>
+          @if (cv.dateFinValidite) {
+            <span class="cvd-field__value">{{ cv.dateFinValidite | date:'dd/MM/yyyy' }}</span>
+          } @else {
+            <span class="cvd-field__value cvd-open"
+              pTooltip="Sans limite de durée" tooltipPosition="top">∞ Sans limite</span>
+          }
+        </div>
+      </div>
+
+      <!-- ── Observations ───────────────────────────────────────────────────── -->
+      @if (cv.observations) {
+        <p-divider />
+        <div class="cvd-section-title">Observations</div>
+        <p class="cvd-observations">{{ cv.observations }}</p>
+      }
+
+      <p-divider />
+
+      <!-- ── Métadonnées ────────────────────────────────────────────────────── -->
+      <div class="cvd-section-title">Informations de suivi</div>
+      <div class="cvd-grid cvd-grid--2">
+        <div class="cvd-field">
+          <span class="cvd-field__label">Créé le</span>
+          <span class="cvd-field__value">
+            {{ cv.createdAt | date:'dd/MM/yyyy à HH:mm' }}
+            <span class="cvd-by">par {{ cv.createdBy }}</span>
+          </span>
+        </div>
+        <div class="cvd-field">
+          <span class="cvd-field__label">Modifié le</span>
+          <span class="cvd-field__value">
+            {{ cv.updatedAt | date:'dd/MM/yyyy à HH:mm' }}
+            <span class="cvd-by">par {{ cv.updatedBy }}</span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  }
+
+  <!-- ── Pied ────────────────────────────────────────────────────────────────── -->
+  <ng-template pTemplate="footer">
+    <div class="cvd-footer">
+      <p-button label="Fermer" severity="secondary" [outlined]="true" (onClick)="close()" />
+      @if (convention()?.statut !== 'ARCHIVE' && convention()?.statut !== 'EXPIREE') {
+        <p-button label="Modifier" icon="pi pi-pencil" (onClick)="requestEdit()" />
+      }
+    </div>
+  </ng-template>
+
+</p-dialog>

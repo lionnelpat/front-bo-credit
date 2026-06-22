@@ -1,5 +1,7 @@
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, LOCALE_ID } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
 import { provideRouter, withEnabledBlockingInitialNavigation, withInMemoryScrolling } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { definePreset } from '@primeuix/themes';
@@ -8,6 +10,8 @@ import { providePrimeNG } from 'primeng/config';
 import { MessageService } from 'primeng/api';
 
 import { routes } from './app.routes';
+
+registerLocaleData(localeFr, 'fr-FR');
 
 // ── Palette amber CBAO — fixée une fois pour toutes ──────────────────────────
 const CbaoPreset = definePreset(Aura, {
@@ -69,6 +73,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(withFetch()),
     provideAnimationsAsync(),
+    { provide: LOCALE_ID, useValue: 'fr-FR' },
     providePrimeNG({
       theme: {
         preset: CbaoPreset,

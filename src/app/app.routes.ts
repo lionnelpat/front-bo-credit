@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { AppLayout } from './layout/component/app.layout';
-import { Dashboard } from './pages/dashboard/dashboard';
 import { Notfound } from './pages/notfound/notfound';
 import { authGuard } from './core/guards/auth.guard';
 
@@ -18,7 +17,14 @@ export const routes: Routes = [
     component: AppLayout,
     canActivate: [authGuard],
     children: [
-      { path: 'dashboard', component: Dashboard, title: 'Tableau de bord — BO Crédit' },
+      {
+        path: 'dashboard',
+        title: 'Tableau de bord — BO Crédit',
+        loadComponent: () =>
+          import('./features/dashboard/pages/dashboard/dashboard.component').then(
+            (m) => m.DashboardComponent
+          ),
+      },
       {
         path: 'types-credit',
         loadChildren: () =>
@@ -31,6 +37,13 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./features/credits/credits.routes').then(
             (m) => m.CREDITS_ROUTES
+          ),
+      },
+      {
+        path: 'conventions',
+        loadChildren: () =>
+          import('./features/conventions/conventions.routes').then(
+            (m) => m.CONVENTIONS_ROUTES
           ),
       },
       { path: 'pages', loadChildren: () => import('./pages/pages.routes') }

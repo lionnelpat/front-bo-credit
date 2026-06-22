@@ -1,0 +1,298 @@
+<p-dialog
+  [visible]="visible()"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '720px', maxWidth: '95vw' }"
+  (onHide)="close()"
+>
+  <ng-template pTemplate="header">
+    <div class="cvf-header">
+      @if (isEditMode) {
+        <div class="cvf-header__title">{{ convention()?.raisonSociale }}</div>
+        <p class="cvf-header__sub">
+          <code class="cvf-header__indice">{{ convention()?.indiceClient }}</code>
+          @if (convention()?.secteurActivite) {
+            <span>· {{ convention()?.secteurActivite }}</span>
+          }
+        </p>
+      } @else {
+        <div class="cvf-header__title">Nouvelle convention</div>
+        <p class="cvf-header__sub">Saisir l'indice client pour pré-remplir les informations</p>
+      }
+    </div>
+  </ng-template>
+
+  <form [formGroup]="form" class="cvf-form" novalidate>
+
+    <!-- ── Erreur globale ────────────────────────────────────────────────── -->
+    @if (errorMessage()) {
+      <div class="cvf-alert cvf-alert--error" role="alert">
+        <i class="pi pi-exclamation-circle"></i> {{ errorMessage() }}
+      </div>
+    }
+
+    <!-- ── Avertissement taux ────────────────────────────────────────────── -->
+    @if (tauxAvertissement()) {
+      <div class="cvf-alert cvf-alert--warn" role="alert">
+        <i class="pi pi-exclamation-triangle"></i>
+        {{ tauxMessage() ?? 'Le taux HT dépasse le taux standard du crédit sélectionné. Vous pouvez continuer si c\'est intentionnel.' }}
+      </div>
+    }
+
+    <!-- ── Indice client (création) ──────────────────────────────────────── -->
+    @if (!isEditMode) {
+      <div class="cvf-section">Identification de l'employeur</div>
+
+      <div class="cvf-form__field">
+        <label for="cvfIndice" class="cvf-form__label">
+          Indice client <span class="cvf-required">*</span>
+        </label>
+        <div class="cvf-indice-row">
+          <input
+            pInputText
+            id="cvfIndice"
+            formControlName="indiceClient"
+            placeholder="Ex : EMP-001"
+            class="cvf-indice-row__input"
+            autocomplete="off"
+            [class.ng-invalid]="form.get('indiceClient')?.invalid && form.get('indiceClient')?.touched"
+          />
+          @if (checkingIndice()) {
+            <i class="pi pi-spinner pi-spin cvf-indice-row__icon cvf-indice-row__icon--spin" aria-label="Vérification…"></i>
+          } @else if (indiceValide() === true) {
+            <i class="pi pi-check-circle cvf-indice-row__icon cvf-indice-row__icon--ok" aria-label="Indice valide"></i>
+          } @else if (indiceValide() === false) {
+            <i class="pi pi-times-circle cvf-indice-row__icon cvf-indice-row__icon--ko" aria-label="Indice introuvable"></i>
+          }
+        </div>
+        @if (form.get('indiceClient')?.invalid && form.get('indiceClient')?.touched) {
+          <small class="cvf-form__error-hint">L'indice client est obligatoire</small>
+        }
+      </div>
+
+      <!-- Fiche employeur pré-remplie -->
+      @if (clientInfo()) {
+        <div class="cvf-client-card">
+          <div class="cvf-client-card__row">
+            <span class="cvf-client-card__label">Raison sociale</span>
+            <strong>{{ clientInfo()!.raisonSociale }}</strong>
+          </div>
+          @if (clientInfo()!.secteurActivite) {
+            <div class="cvf-client-card__row">
+              <span class="cvf-client-card__label">Secteur d'activité</span>
+              <span>{{ clientInfo()!.secteurActivite }}</span>
+            </div>
+          }
+        </div>
+      }
+    }
+
+    <p-divider />
+
+    <!-- ── Crédit & type employeur ───────────────────────────────────────── -->
+    <div class="cvf-section">Crédit et employeur</div>
+
+    <div class="cvf-form__row">
+      <div class="cvf-form__field">
+        <label for="cvfCredit" class="cvf-form__label">
+          Crédit (configuration) <span class="cvf-required">*</span>
+        </label>
+        <p-select
+          inputId="cvfCredit"
+          formControlName="creditConfigId"
+          [options]="creditOptions()"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Sélectionner un crédit"
+          [showClear]="true"
+          [filter]="true"
+          filterPlaceholder="Rechercher..."
+          styleClass="w-full"
+          [class.ng-invalid]="form.get('creditConfigId')?.invalid && form.get('creditConfigId')?.touched"
+        />
+        @if (form.get('creditConfigId')?.invalid && form.get('creditConfigId')?.touched) {
+          <small class="cvf-form__error-hint">Le crédit est obligatoire</small>
+        }
+      </div>
+
+      <div class="cvf-form__field">
+        <label for="cvfTypeEmp" class="cvf-form__label">
+          Type d'employeur <span class="cvf-required">*</span>
+        </label>
+        <p-select
+          inputId="cvfTypeEmp"
+          formControlName="typeEmployeur"
+          [options]="typeEmployeurOptions"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Sélectionner"
+          styleClass="w-full"
+          [class.ng-invalid]="form.get('typeEmployeur')?.invalid && form.get('typeEmployeur')?.touched"
+        />
+        @if (form.get('typeEmployeur')?.invalid && form.get('typeEmployeur')?.touched) {
+          <small class="cvf-form__error-hint">Le type d'employeur est obligatoire</small>
+        }
+      </div>
+    </div>
+
+    <p-divider />
+
+    <!-- ── Conditions financières ────────────────────────────────────────── -->
+    <div class="cvf-section">Conditions financières</div>
+
+    <div class="cvf-form__row">
+      <div class="cvf-form__field">
+        <label for="cvfTaux" class="cvf-form__label">
+          Taux HT (%) <span class="cvf-required">*</span>
+        </label>
+        <p-inputnumber inputId="cvfTaux" formControlName="tauxHt"
+          [min]="0" [maxFractionDigits]="4" suffix=" %"
+          styleClass="w-full" placeholder="0.0000"
+          [class.ng-invalid]="form.get('tauxHt')?.invalid && form.get('tauxHt')?.touched" />
+        @if (form.get('tauxHt')?.invalid && form.get('tauxHt')?.touched) {
+          <small class="cvf-form__error-hint">Le taux HT est obligatoire et doit être supérieur à 0</small>
+        }
+      </div>
+
+      <div class="cvf-form__field">
+        <label for="cvfFinancement" class="cvf-form__label">
+          Montant financement (FCFA) <span class="cvf-required">*</span>
+        </label>
+        <p-inputnumber inputId="cvfFinancement" formControlName="financement"
+          [min]="0" [useGrouping]="true" locale="fr-FR"
+          styleClass="w-full" placeholder="0"
+          [class.ng-invalid]="form.get('financement')?.invalid && form.get('financement')?.touched" />
+        @if (form.get('financement')?.invalid && form.get('financement')?.touched) {
+          <small class="cvf-form__error-hint">Le montant du financement est obligatoire</small>
+        }
+      </div>
+    </div>
+
+    <div class="cvf-form__row">
+      <div class="cvf-form__field">
+        <label for="cvfFrais" class="cvf-form__label">
+          Frais de dossier (FCFA) <span class="cvf-required">*</span>
+        </label>
+        <p-inputnumber inputId="cvfFrais" formControlName="fraisDossier"
+          [min]="0" [useGrouping]="true" locale="fr-FR"
+          styleClass="w-full" placeholder="0"
+          [class.ng-invalid]="form.get('fraisDossier')?.invalid && form.get('fraisDossier')?.touched" />
+        @if (form.get('fraisDossier')?.invalid && form.get('fraisDossier')?.touched) {
+          <small class="cvf-form__error-hint">Les frais de dossier sont obligatoires</small>
+        }
+      </div>
+
+      <div class="cvf-form__field">
+        <label for="cvfApport" class="cvf-form__label">
+          Apport (%) <span class="cvf-optional">optionnel</span>
+        </label>
+        <p-inputnumber inputId="cvfApport" formControlName="apport"
+          [min]="0" [max]="100" [maxFractionDigits]="2" suffix=" %"
+          styleClass="w-full" placeholder="0.00" />
+      </div>
+    </div>
+
+    <div class="cvf-form__field">
+      <label for="cvfQuotite" class="cvf-form__label">
+        Quotité (%) <span class="cvf-optional">optionnel</span>
+      </label>
+      <p-inputnumber inputId="cvfQuotite" formControlName="quotite"
+        [min]="0" [max]="100" [maxFractionDigits]="2" suffix=" %"
+        styleClass="w-full" placeholder="0.00" />
+    </div>
+
+    <p-divider />
+
+    <!-- ── Durée ─────────────────────────────────────────────────────────── -->
+    <div class="cvf-section">Durée</div>
+
+    <div class="cvf-form__row">
+      <div class="cvf-form__field">
+        <label for="cvfDureeMin" class="cvf-form__label">
+          Durée min. (mois) <span class="cvf-required">*</span>
+        </label>
+        <p-inputnumber inputId="cvfDureeMin" formControlName="dureeMin"
+          [min]="1" [showButtons]="true" styleClass="w-full" placeholder="1"
+          [class.ng-invalid]="form.get('dureeMin')?.invalid && form.get('dureeMin')?.touched" />
+        @if (form.get('dureeMin')?.invalid && form.get('dureeMin')?.touched) {
+          <small class="cvf-form__error-hint">La durée minimum est obligatoire (≥ 1 mois)</small>
+        }
+      </div>
+
+      <div class="cvf-form__field">
+        <label for="cvfDureeMax" class="cvf-form__label">
+          Durée max. (mois) <span class="cvf-required">*</span>
+        </label>
+        <p-inputnumber inputId="cvfDureeMax" formControlName="dureeMax"
+          [min]="1" [showButtons]="true" styleClass="w-full" placeholder="60"
+          [class.ng-invalid]="form.get('dureeMax')?.invalid && form.get('dureeMax')?.touched" />
+        @if (form.get('dureeMax')?.invalid && form.get('dureeMax')?.touched) {
+          <small class="cvf-form__error-hint">La durée maximum est obligatoire (≥ 1 mois)</small>
+        }
+      </div>
+    </div>
+    @if (form.errors?.['dureeMinSupMax']) {
+      <small class="cvf-form__error-hint">La durée minimum doit être inférieure à la durée maximum</small>
+    }
+
+    <p-divider />
+
+    <!-- ── Validité ──────────────────────────────────────────────────────── -->
+    <div class="cvf-section">Période de validité</div>
+
+    <div class="cvf-form__row">
+      <div class="cvf-form__field">
+        <label for="cvfDebut" class="cvf-form__label">
+          Date de début <span class="cvf-required">*</span>
+        </label>
+        <p-datepicker inputId="cvfDebut" formControlName="dateDebutValidite"
+          dateFormat="dd/mm/yy" [minDate]="today" [showIcon]="true"
+          styleClass="w-full" placeholder="jj/mm/aaaa"
+          [class.ng-invalid]="form.get('dateDebutValidite')?.invalid && form.get('dateDebutValidite')?.touched" />
+        @if (form.get('dateDebutValidite')?.invalid && form.get('dateDebutValidite')?.touched) {
+          <small class="cvf-form__error-hint">La date de début est obligatoire (aujourd'hui ou ultérieure)</small>
+        }
+      </div>
+
+      <div class="cvf-form__field">
+        <label for="cvfFin" class="cvf-form__label">
+          Date de fin <span class="cvf-optional">optionnel — sans limite si vide</span>
+        </label>
+        <p-datepicker inputId="cvfFin" formControlName="dateFinValidite"
+          dateFormat="dd/mm/yy" [showIcon]="true" [showClear]="true"
+          styleClass="w-full" placeholder="jj/mm/aaaa" />
+        @if (form.errors?.['dateFinAvantDebut'] && form.get('dateFinValidite')?.touched) {
+          <small class="cvf-form__error-hint">La date de fin doit être postérieure à la date de début</small>
+        }
+      </div>
+    </div>
+
+    <p-divider />
+
+    <!-- ── Observations ──────────────────────────────────────────────────── -->
+    <div class="cvf-form__field">
+      <label for="cvfObs" class="cvf-form__label">
+        Observations <span class="cvf-optional">optionnel — 1 000 caractères max</span>
+      </label>
+      <textarea pTextarea id="cvfObs" formControlName="observations"
+        placeholder="Informations complémentaires..."
+        rows="3" style="width:100%; resize:vertical"></textarea>
+    </div>
+
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="cvf-footer">
+      <p-button label="Annuler" severity="secondary" [outlined]="true"
+        (onClick)="close()" [disabled]="saving()" />
+      <p-button
+        [label]="isEditMode ? 'Enregistrer' : 'Enregistrer et soumettre'"
+        [icon]="isEditMode ? 'pi pi-save' : 'pi pi-send'"
+        [loading]="saving()"
+        [disabled]="!isEditMode && !indiceValide()"
+        (onClick)="submit()" />
+    </div>
+  </ng-template>
+</p-dialog>
