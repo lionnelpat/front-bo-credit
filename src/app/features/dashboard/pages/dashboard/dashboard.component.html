@@ -1,0 +1,120 @@
+<div class="db-page">
+
+  <!-- ── En-tête ──────────────────────────────────────────────────────────── -->
+  <div class="db-page__header">
+    <div class="db-page__titles">
+      <h1 class="db-page__title">Pilotage des simulations</h1>
+      <p class="db-page__subtitle">
+        Vue d'ensemble sur {{ periodeLabel() }}. Chaque indicateur est livré en <strong>double lecture</strong> :
+        la métrique brute, puis ce qu'elle révèle du pilotage — un écart signale une piste d'action, pas un défaut produit.
+      </p>
+    </div>
+
+    <div class="db-page__filters">
+      <p-select
+        [options]="paysOptions"
+        [(ngModel)]="codePays"
+        (ngModelChange)="onFiltersChange()"
+        optionLabel="label"
+        optionValue="value"
+        styleClass="db-filter-select"
+        aria-label="Filtrer par pays"
+      />
+      <p-select
+        [options]="periodeOptions"
+        [(ngModel)]="periode"
+        (ngModelChange)="onFiltersChange()"
+        optionLabel="label"
+        optionValue="value"
+        styleClass="db-filter-select"
+        aria-label="Filtrer par période"
+      >
+        <ng-template pTemplate="selectedItem" let-selected>
+          <i class="pi pi-calendar"></i> <span>{{ selected?.label }}</span>
+        </ng-template>
+      </p-select>
+    </div>
+  </div>
+
+  <!-- ── Cartes indicateurs ───────────────────────────────────────────────── -->
+  <div class="db-cards">
+
+    <div class="db-card db-card--orange">
+      <span class="db-card__label">Simulations</span>
+      <div class="db-card__value">{{ stats()?.totalSimulations ?? 0 | number:'1.0-0':'fr-FR' }}</div>
+      @if (stats(); as s) {
+        <div class="db-card__sub" [class.db-card__sub--down]="s.evolutionSimulationsPct < 0">
+          <i [class]="s.evolutionSimulationsPct >= 0 ? 'pi pi-arrow-up' : 'pi pi-arrow-down'"></i>
+          {{ s.evolutionSimulationsPct | number:'1.1-1':'fr-FR' }} % vs {{ periodeLabel() }} précédents
+        </div>
+      }
+    </div>
+
+    <div class="db-card db-card--red">
+      <span class="db-card__label">Leads générés</span>
+      <div class="db-card__value">{{ stats()?.totalLeads ?? 0 | number:'1.0-0':'fr-FR' }}</div>
+      <div class="db-card__sub">{{ tauxLeadsSurSimulations() | number:'1.1-1':'fr-FR' }} % des simulations</div>
+    </div>
+
+    <div class="db-card db-card--red">
+      <span class="db-card__label">Demandes initiées</span>
+      <div class="db-card__value">{{ stats()?.simulationsEnAttente ?? 0 | number:'1.0-0':'fr-FR' }}</div>
+      <div class="db-card__sub">{{ tauxDemandesSurLeads() | number:'1.1-1':'fr-FR' }} % des leads · Phase 3</div>
+    </div>
+
+    <div class="db-card db-card--orange">
+      <span class="db-card__label">Montant simulé cumulé</span>
+      <div class="db-card__value">
+        {{ formatMontantMd(stats()?.montantCumule) }} <span class="db-card__unit">Md XOF</span>
+      </div>
+      <div class="db-card__sub">encours potentiel</div>
+    </div>
+
+  </div>
+
+  <!-- ── Graphique volumétrie ─────────────────────────────────────────────── -->
+  <div class="card db-chart-card">
+    <div class="db-chart-card__header">
+      <span class="db-chart-card__title">Volumétrie hebdomadaire</span>
+      <span class="db-chart-card__sub">8 dernières semaines</span>
+    </div>
+    <div class="db-chart-card__canvas-wrap">
+      <canvas #volumetrieCanvas></canvas>
+    </div>
+  </div>
+
+  <!-- ── Performance par agence / zone ────────────────────────────────────── -->
+  <div class="card db-zones-card">
+    <div class="db-zones-card__header">
+      <span class="db-zones-card__title">Performance par agence / zone</span>
+      <span class="db-zones-card__sub">Triée par leads générés</span>
+    </div>
+
+    <p-table [value]="zones()" [loading]="loading()" styleClass="p-datatable-sm db-zones-table">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Agence / zone</th>
+          <th class="db-zones-table__num">Simulations</th>
+          <th class="db-zones-table__num">Leads</th>
+          <th class="db-zones-table__num">Taux sim→lead</th>
+          <th class="db-zones-table__num">Montant moyen</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-zone>
+        <tr>
+          <td class="db-zones-table__name">{{ zone.zoneLibelle }}</td>
+          <td class="db-zones-table__num">{{ zone.simulationsEstimees | number:'1.0-0':'fr-FR' }}</td>
+          <td class="db-zones-table__num">{{ zone.leads | number:'1.0-0':'fr-FR' }}</td>
+          <td class="db-zones-table__num">{{ zone.tauxConversionPct | number:'1.1-1':'fr-FR' }} %</td>
+          <td class="db-zones-table__num">{{ formatMontantM(zone.montantMoyen) }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="db-zones-table__empty">Aucune donnée pour cette période</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+</div>
