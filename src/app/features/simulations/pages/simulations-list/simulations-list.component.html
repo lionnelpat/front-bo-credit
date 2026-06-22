@@ -1,0 +1,194 @@
+<div class="sl-page">
+
+  <!-- ── Fil d'ariane + en-tête ───────────────────────────────────────────── -->
+  <div class="sl-breadcrumb">Back-office / <strong>Suivi des simulations</strong></div>
+
+  <p class="sl-subtitle">
+    Toutes les simulations réalisées sur l'ensemble des canaux. Chaque ligne est un calcul ;
+    une simulation n'est pas un lead tant qu'un prospect ne s'est pas identifié.
+  </p>
+
+  <!-- ── Cartes indicateurs ───────────────────────────────────────────────── -->
+  <div class="sl-cards">
+
+    <div class="sl-card sl-card--orange">
+      <span class="sl-card__label">Simulations</span>
+      <div class="sl-card__value">{{ stats()?.total ?? 0 | number:'1.0-0':'fr-FR' }}</div>
+      <div class="sl-card__sub">sur la période sélectionnée</div>
+    </div>
+
+    <div class="sl-card sl-card--red">
+      <span class="sl-card__label">Simulations traitées</span>
+      <div class="sl-card__value">{{ tauxTraitees() | number:'1.1-1':'fr-FR' }} %</div>
+      <div class="sl-card__sub">{{ stats()?.traitees ?? 0 | number:'1.0-0':'fr-FR' }} simulations traitées</div>
+    </div>
+
+    <div class="sl-card sl-card--red">
+      <span class="sl-card__label">Alertes d'endettement</span>
+      <div class="sl-card__value">{{ stats()?.alertesEndettement ?? 0 | number:'1.0-0':'fr-FR' }}</div>
+      <div class="sl-card__sub">{{ tauxAlertes() | number:'1.1-1':'fr-FR' }} % du total</div>
+    </div>
+
+    <div class="sl-card sl-card--orange">
+      <span class="sl-card__label">Montant moyen simulé</span>
+      <div class="sl-card__value">{{ stats()?.montantMoyen ?? 0 | number:'1.0-0':'fr-FR' }} <span class="sl-card__unit">XOF</span></div>
+      <div class="sl-card__sub">durée moyenne {{ stats()?.dureeMoyenneMois ?? 0 | number:'1.0-0':'fr-FR' }} mois</div>
+    </div>
+
+  </div>
+
+  <!-- ── Card tableau ──────────────────────────────────────────────────────── -->
+  <div class="card sl-card-table">
+
+    <!-- ── Toolbar filtres ──────────────────────────────────────────────────── -->
+    <form [formGroup]="searchForm" class="sl-toolbar" novalidate>
+
+      <div class="sl-toolbar__field">
+        <label class="sl-toolbar__label">Canal</label>
+        <p-select
+          formControlName="canal"
+          [options]="canalOptions"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="sl-toolbar__select"
+          aria-label="Filtrer par canal"
+        />
+      </div>
+
+      <div class="sl-toolbar__field">
+        <label class="sl-toolbar__label">Type de crédit</label>
+        <p-select
+          formControlName="produitCode"
+          [options]="typeCreditOptions()"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="sl-toolbar__select"
+          aria-label="Filtrer par type de crédit"
+        />
+      </div>
+
+      <div class="sl-toolbar__field">
+        <label class="sl-toolbar__label">Période</label>
+        <p-select
+          formControlName="periode"
+          [options]="periodeOptions"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="sl-toolbar__select"
+          aria-label="Filtrer par période"
+        />
+      </div>
+
+      <div class="sl-toolbar__field sl-toolbar__field--grow">
+        <label class="sl-toolbar__label">Recherche</label>
+        <div class="sl-search-wrap">
+          <i class="pi pi-search sl-search-wrap__icon" aria-hidden="true"></i>
+          <input
+            pInputText
+            formControlName="search"
+            placeholder="Référence, montant, prospect..."
+            class="sl-search-wrap__input"
+            autocomplete="off"
+            aria-label="Rechercher une simulation"
+          />
+        </div>
+      </div>
+
+      @if (hasActiveFilters) {
+        <p-button
+          icon="pi pi-times"
+          label="Réinitialiser"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="resetSearch()"
+          aria-label="Réinitialiser les filtres"
+        />
+      }
+
+    </form>
+
+    <!-- ── En-tête résultats ──────────────────────────────────────────────── -->
+    <div class="sl-results-header">
+      <span class="sl-results-header__count">
+        {{ totalItems() }} simulation{{ totalItems() > 1 ? 's' : '' }}
+      </span>
+      <span class="sl-results-header__sort">Triées par date décroissante</span>
+    </div>
+
+    <!-- ── Table ───────────────────────────────────────────────────────────── -->
+    <p-table
+      [value]="items()"
+      [loading]="loading()"
+      styleClass="p-datatable-sm sl-table"
+      [rowHover]="true"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Référence</th>
+          <th>Date & heure</th>
+          <th>Canal</th>
+          <th>Type</th>
+          <th class="sl-table__num">Montant</th>
+          <th class="sl-table__num">Durée</th>
+          <th class="sl-table__num">Mensualité</th>
+          <th>Prospect</th>
+          <th class="sl-table__action"></th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-item>
+        <tr class="sl-table__row" (click)="openDetail(item)">
+          <td class="sl-table__ref">SIM-{{ item.id }}</td>
+          <td>{{ item.dateSimulation | date:'dd/MM · HH:mm' }}</td>
+          <td>{{ item.canal }}</td>
+          <td>{{ item.produitNom }}</td>
+          <td class="sl-table__num">{{ item.montant | number:'1.0-0':'fr-FR' }}</td>
+          <td class="sl-table__num">{{ item.dureeMois }} mois</td>
+          <td class="sl-table__num">{{ item.montantEcheance | number:'1.0-0':'fr-FR' }}</td>
+          <td>
+            <div class="sl-prospect" [class.sl-prospect--anonymous]="!item.prospectNom && !item.prospectPrenom">
+              @if (item.prospectNom || item.prospectPrenom) {
+                <span class="sl-prospect__avatar">{{ prospectInitials(item) }}</span>
+              } @else {
+                <i class="pi pi-user sl-prospect__icon"></i>
+              }
+              <span class="sl-prospect__name">{{ prospectLabel(item) }}</span>
+            </div>
+          </td>
+          <td class="sl-table__action"><i class="pi pi-chevron-right"></i></td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="9" class="sl-table__empty">Aucune simulation pour ces filtres</td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    <!-- ── Pagination ────────────────────────────────────────────────────── -->
+    @if (totalItems() > 0) {
+      <div class="sl-paginator-bar">
+        <span class="sl-paginator-bar__info">
+          {{ pageStart() }}–{{ pageEnd() }} sur {{ totalItems() }} simulation{{ totalItems() > 1 ? 's' : '' }}
+        </span>
+        <p-paginator
+          [rows]="pageSize()"
+          [totalRecords]="totalItems()"
+          [first]="page() * pageSize()"
+          [rowsPerPageOptions]="[8, 20, 50]"
+          (onPageChange)="onPageChange($event)"
+          styleClass="sl-paginator"
+        />
+      </div>
+    }
+
+  </div>
+</div>
+
+<!-- ── Dialog détail ─────────────────────────────────────────────────────────── -->
+<app-simulation-detail-dialog
+  [simulation]="detailSimulation()"
+  [visible]="detailVisible()"
+  (closed)="closeDetail()"
+/>

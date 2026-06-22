@@ -1,0 +1,85 @@
+<p-dialog
+  [visible]="visible()"
+  (visibleChange)="onHide()"
+  [modal]="true"
+  [closable]="true"
+  [dismissableMask]="true"
+  styleClass="sd-dialog"
+  header="Détail de la simulation"
+>
+  @if (simulation(); as s) {
+    <div class="sd-header">
+      <span class="sd-header__ref">SIM-{{ s.id }}</span>
+      <p-tag [value]="statutLabel(s.statut)" [severity]="statutSeverity(s.statut)" />
+      @if (s.alerteEndettement) {
+        <p-tag value="Alerte endettement" severity="danger" icon="pi pi-exclamation-triangle" />
+      }
+    </div>
+
+    <div class="sd-section">
+      <h3 class="sd-section__title">Produit</h3>
+      <div class="sd-grid sd-grid--2">
+        <div class="sd-field"><span class="sd-field__label">Produit</span><span class="sd-field__value">{{ s.produitNom }}</span></div>
+        <div class="sd-field"><span class="sd-field__label">Pays</span><span class="sd-field__value">{{ s.codePays }}</span></div>
+        <div class="sd-field"><span class="sd-field__label">Canal</span><span class="sd-field__value">{{ s.canal }}</span></div>
+        <div class="sd-field"><span class="sd-field__label">Méthode de calcul</span><span class="sd-field__value">{{ s.methodeCalcul }}</span></div>
+      </div>
+    </div>
+
+    <div class="sd-section">
+      <h3 class="sd-section__title">Conditions financières</h3>
+      <div class="sd-grid sd-grid--3">
+        <div class="sd-field"><span class="sd-field__label">Montant</span><span class="sd-field__value">{{ s.montant | number:'1.0-0':'fr-FR' }} XOF</span></div>
+        <div class="sd-field"><span class="sd-field__label">Durée</span><span class="sd-field__value">{{ s.dureeMois }} mois</span></div>
+        <div class="sd-field"><span class="sd-field__label">Mensualité</span><span class="sd-field__value">{{ s.montantEcheance | number:'1.0-0':'fr-FR' }} XOF</span></div>
+        <div class="sd-field"><span class="sd-field__label">Taux saisi</span><span class="sd-field__value">{{ s.tauxSaisi | number:'1.2-2':'fr-FR' }} %</span></div>
+        <div class="sd-field"><span class="sd-field__label">Taux effectif</span><span class="sd-field__value">{{ s.tauxEffectif | number:'1.2-2':'fr-FR' }} %</span></div>
+        <div class="sd-field"><span class="sd-field__label">Coefficient taxe</span><span class="sd-field__value">{{ s.coefficientTaxe | number:'1.2-4':'fr-FR' }}</span></div>
+        <div class="sd-field"><span class="sd-field__label">Coût total crédit</span><span class="sd-field__value">{{ s.montantTotalCredit | number:'1.0-0':'fr-FR' }} XOF</span></div>
+        <div class="sd-field"><span class="sd-field__label">Total intérêts</span><span class="sd-field__value">{{ s.montantTotalInterets | number:'1.0-0':'fr-FR' }} XOF</span></div>
+      </div>
+    </div>
+
+    <div class="sd-section">
+      <h3 class="sd-section__title">Endettement</h3>
+      <div class="sd-grid sd-grid--2">
+        <div class="sd-field"><span class="sd-field__label">Salaire déclaré</span><span class="sd-field__value">{{ s.salaire | number:'1.0-0':'fr-FR' }} XOF</span></div>
+        <div class="sd-field">
+          <span class="sd-field__label">Taux d'endettement</span>
+          <span class="sd-field__value" [class.sd-field__value--alert]="s.alerteEndettement">
+            {{ s.tauxEndettement | number:'1.1-1':'fr-FR' }} %
+          </span>
+        </div>
+      </div>
+    </div>
+
+    @if (s.prospect) {
+      <div class="sd-section">
+        <h3 class="sd-section__title">Prospect</h3>
+        <div class="sd-grid sd-grid--2">
+          <div class="sd-field"><span class="sd-field__label">Nom complet</span><span class="sd-field__value">{{ s.prospect.prenom }} {{ s.prospect.nom }}</span></div>
+          <div class="sd-field"><span class="sd-field__label">Zone</span><span class="sd-field__value">{{ s.prospect.zoneLibelle }}</span></div>
+          <div class="sd-field"><span class="sd-field__label">Email</span><span class="sd-field__value">{{ s.prospect.email }}</span></div>
+          <div class="sd-field"><span class="sd-field__label">Téléphone</span><span class="sd-field__value">{{ s.prospect.telephone }}</span></div>
+          <div class="sd-field"><span class="sd-field__label">Date de contact</span><span class="sd-field__value">{{ s.prospect.dateContact | date:'dd/MM/yyyy HH:mm' }}</span></div>
+        </div>
+      </div>
+    } @else {
+      <div class="sd-section">
+        <h3 class="sd-section__title">Prospect</h3>
+        <p class="sd-anonymous"><i class="pi pi-user"></i> Simulation anonyme — aucun prospect identifié</p>
+      </div>
+    }
+
+    <div class="sd-section">
+      <h3 class="sd-section__title">Suivi</h3>
+      <div class="sd-grid sd-grid--2">
+        <div class="sd-field"><span class="sd-field__label">Date de simulation</span><span class="sd-field__value">{{ s.dateSimulation | date:'dd/MM/yyyy HH:mm' }}</span></div>
+      </div>
+    </div>
+  }
+
+  <ng-template pTemplate="footer">
+    <p-button label="Fermer" severity="secondary" [outlined]="true" (onClick)="onHide()" />
+  </ng-template>
+</p-dialog>

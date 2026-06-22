@@ -1,0 +1,223 @@
+.sl-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-right: 20px;
+}
+
+.sl-breadcrumb {
+  font-size: 0.8125rem;
+  color: var(--text-color-secondary);
+
+  strong { color: var(--text-color); font-weight: 600; }
+}
+
+.sl-subtitle {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-color-secondary);
+  margin: 0 0 0.4rem;
+  max-width: 820px;
+
+  strong { color: var(--text-color); font-weight: 600; }
+}
+
+// ── Cartes indicateurs ────────────────────────────────────────────────────────
+.sl-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.sl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--surface-card, #fff);
+  border: 1px solid var(--surface-200);
+  border-left: 4px solid transparent;
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+
+  //&--orange { border-left-color: #F7A901; }
+  //&--red    { border-left-color: #9f1c1c; }
+
+  &__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-color-secondary);
+  }
+
+  &__value {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__unit {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color-secondary);
+  }
+
+  &__sub {
+    font-size: 0.8125rem;
+    color: var(--text-color-secondary);
+  }
+}
+
+// ── Card tableau ───────────────────────────────────────────────────────────────
+.sl-card-table {
+  padding: 1.25rem 1.5rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// ── Toolbar filtres ──────────────────────────────────────────────────────────
+.sl-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--surface-200);
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    &--grow { flex: 1; min-width: 220px; }
+  }
+
+  &__label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-color-secondary);
+  }
+}
+
+::ng-deep .sl-toolbar__select {
+  min-width: 170px;
+}
+
+.sl-search-wrap {
+  position: relative;
+
+  &__icon {
+    position: absolute;
+    left: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-color-secondary);
+    font-size: 0.85rem;
+  }
+
+  &__input {
+    width: 100%;
+    padding-left: 2.1rem !important;
+  }
+}
+
+// ── En-tête résultats ─────────────────────────────────────────────────────────
+.sl-results-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  &__count { font-size: 0.95rem; font-weight: 700; color: var(--text-color); }
+  &__sort  { font-size: 0.8125rem; color: var(--text-color-secondary); }
+}
+
+// ── Table ──────────────────────────────────────────────────────────────────────
+.sl-table {
+  &__num    { text-align: right; font-variant-numeric: tabular-nums; }
+  &__action { width: 2rem; text-align: center; color: var(--text-color-secondary); }
+  &__ref    { font-weight: 700; color: var(--red-600, #b91c1c); }
+  &__row    { cursor: pointer; }
+  &__empty  { text-align: center; padding: 2rem 0 !important; color: var(--text-color-secondary); }
+}
+
+.sl-prospect {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: #9f1c1c;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  &__icon { color: var(--text-color-secondary); font-size: 0.85rem; }
+
+  &__name { font-size: 0.875rem; color: var(--text-color); }
+
+  &--anonymous .sl-prospect__name {
+    color: var(--text-color-secondary);
+    font-style: italic;
+  }
+}
+
+// ── Pagination ────────────────────────────────────────────────────────────────
+.sl-paginator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+
+  &__info { font-size: 0.8125rem; color: var(--text-color-secondary); }
+}
+
+::ng-deep .sl-paginator {
+  padding: 0 !important;
+  background: transparent !important;
+
+  .p-paginator-page,
+  .p-paginator-first,
+  .p-paginator-prev,
+  .p-paginator-next,
+  .p-paginator-last {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    color: #fefefe;
+    background-color: #F7A901;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 0.85; }
+    &:disabled { opacity: 0.35; cursor: not-allowed; }
+  }
+
+  .p-paginator-page-selected {
+    background-color: #F7A901;
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────────
+@media (max-width: 1200px) {
+  .sl-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .sl-cards { grid-template-columns: 1fr; }
+  .sl-toolbar { flex-direction: column; align-items: stretch; }
+}

@@ -46,6 +46,13 @@ export const routes: Routes = [
             (m) => m.CONVENTIONS_ROUTES
           ),
       },
+      {
+        path: 'simulations',
+        loadChildren: () =>
+          import('./features/simulations/simulations.routes').then(
+            (m) => m.SIMULATIONS_ROUTES
+          ),
+      },
       { path: 'pages', loadChildren: () => import('./pages/pages.routes') }
     ]
   },
