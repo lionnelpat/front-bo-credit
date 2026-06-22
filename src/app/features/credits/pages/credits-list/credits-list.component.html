@@ -206,15 +206,20 @@
     </p-table>
 
     <!-- ── Pagination ──────────────────────────────────────────────────────── -->
-    @if (totalItems() > pageSize()) {
-      <p-paginator
-        [rows]="pageSize()"
-        [totalRecords]="totalItems()"
-        [first]="page() * pageSize()"
-        [rowsPerPageOptions]="[10, 20, 50]"
-        (onPageChange)="onPageChange($event)"
-        styleClass="cr-paginator"
-      />
+    @if (totalItems() > 0) {
+      <div class="cr-paginator-bar">
+        <span class="cr-paginator-bar__info">
+          {{ pageStart() }}–{{ pageEnd() }} sur {{ totalItems() }} produit{{ totalItems() > 1 ? 's' : '' }}
+        </span>
+        <p-paginator
+          [rows]="pageSize()"
+          [totalRecords]="totalItems()"
+          [first]="page() * pageSize()"
+          [rowsPerPageOptions]="[10, 20, 50]"
+          (onPageChange)="onPageChange($event)"
+          styleClass="cr-paginator"
+        />
+      </div>
     }
 
   </div>

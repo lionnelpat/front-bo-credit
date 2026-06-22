@@ -37,6 +37,8 @@ export interface TypeCreditSearchParams {
   codeTypeCredit?: string;
   libelle?: string;
   actif?: boolean | null;
+  page?: number;
+  size?: number;
 }
 
 export interface PagedResponse<T> {

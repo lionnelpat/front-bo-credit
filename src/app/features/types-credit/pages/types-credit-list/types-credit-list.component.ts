@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  computed,
   inject,
   OnInit,
   signal,
@@ -20,6 +21,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 import { MessageService, ConfirmationService, MenuItem } from 'primeng/api';
+import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { TypeCredit, TypeCreditPayload, TypeCreditSearchParams } from '../../models/type-credit.model';
 import { TypesCreditService } from '../../../../core/services/types-credit/types-credit.service';
 import { TypeCreditFormDialogComponent } from '../../components/type-credit-form-dialog/type-credit-form-dialog.component';
@@ -46,6 +48,7 @@ interface StatutOption {
     ConfirmDialogModule,
     InputTextModule,
     SelectModule,
+    PaginatorModule,
     TypeCreditFormDialogComponent,
   ],
   providers: [MessageService, ConfirmationService],
@@ -63,6 +66,10 @@ export class TypesCreditListComponent implements OnInit {
   readonly items        = signal<TypeCredit[]>([]);
   readonly loading      = signal(true);
   readonly totalItems   = signal(0);
+  readonly page         = signal(0);
+  readonly pageSize     = signal(10);
+  readonly pageStart    = computed(() => this.page() * this.pageSize() + 1);
+  readonly pageEnd      = computed(() => Math.min(this.page() * this.pageSize() + this.pageSize(), this.totalItems()));
 
   // ── Dialog ─────────────────────────────────────────────────────────────────
   readonly dialogVisible  = signal(false);
@@ -106,7 +113,8 @@ export class TypesCreditListComponent implements OnInit {
       distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b)),
       switchMap((values) => {
         this.loading.set(true);
-        return this.service.search(this._buildParams(values));
+        this.page.set(0);
+        return this.service.search(this._buildParams(values, 0));
       }),
       takeUntilDestroyed(this.destroyRef),
     ).subscribe({
@@ -129,11 +137,23 @@ export class TypesCreditListComponent implements OnInit {
     this.searchForm.updateValueAndValidity({ emitEvent: true });
   }
 
-  private _buildParams(values: Partial<{ libelle: string; codePays: string; actif: boolean | null }>): TypeCreditSearchParams {
+  onPageChange(event: PaginatorState): void {
+    const newPage = Math.floor((event.first ?? 0) / (event.rows ?? this.pageSize()));
+    this.page.set(newPage);
+    this.loading.set(true);
+    this.service.search(this._buildParams(this.searchForm.getRawValue(), newPage)).subscribe({
+      next: (p) => { this.items.set(p.content); this.totalItems.set(p.totalElements); this.loading.set(false); },
+      error: () => this.loading.set(false),
+    });
+  }
+
+  private _buildParams(values: Partial<{ libelle: string; codePays: string; actif: boolean | null }>, page = 0): TypeCreditSearchParams {
     return {
       libelle:  values.libelle  || undefined,
       codePays: values.codePays || undefined,
       actif:    values.actif    ?? undefined,
+      page,
+      size: this.pageSize(),
     };
   }
 

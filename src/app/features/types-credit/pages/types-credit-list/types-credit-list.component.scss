@@ -181,6 +181,53 @@
   }
 }
 
+// ── Paginator ─────────────────────────────────────────────────────────────────
+.tc-paginator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--surface-200);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  &__info {
+    font-size: 0.8125rem;
+    color: var(--text-color-secondary);
+    white-space: nowrap;
+  }
+}
+
+.tc-paginator {
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+::ng-deep .tc-paginator {
+  .p-paginator-page,
+  .p-paginator-first,
+  .p-paginator-prev,
+  .p-paginator-next,
+  .p-paginator-last {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 0.85; }
+    &:disabled { opacity: 0.35; cursor: not-allowed; }
+  }
+
+  .p-paginator-page-selected {
+    background-color: #F7A901;
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
 // Menu danger item
 ::ng-deep .danger-item a {
   color: var(--red-500) !important;

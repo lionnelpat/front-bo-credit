@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   OnInit,
+  computed,
   inject,
   signal,
   viewChild,
@@ -73,6 +74,8 @@ export class CreditsListComponent implements OnInit {
   readonly totalItems = signal(0);
   readonly page       = signal(0);
   readonly pageSize   = signal(10);
+  readonly pageStart  = computed(() => this.page() * this.pageSize() + 1);
+  readonly pageEnd    = computed(() => Math.min(this.page() * this.pageSize() + this.pageSize(), this.totalItems()));
 
   // ── Dialogs ────────────────────────────────────────────────────────────────
   readonly formVisible    = signal(false);
