@@ -53,6 +53,13 @@ export const routes: Routes = [
             (m) => m.SIMULATIONS_ROUTES
           ),
       },
+      {
+        path: 'leads',
+        loadChildren: () =>
+          import('./features/leads/leads.routes').then(
+            (m) => m.LEADS_ROUTES
+          ),
+      },
       { path: 'pages', loadChildren: () => import('./pages/pages.routes') }
     ]
   },

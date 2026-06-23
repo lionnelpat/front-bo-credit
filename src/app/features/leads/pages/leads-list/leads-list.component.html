@@ -1,0 +1,160 @@
+<div class="ld-page">
+
+  <!-- ── Card filtres ──────────────────────────────────────────────────────── -->
+  <div class="card ld-filters">
+    <form [formGroup]="searchForm" class="ld-filters__row" novalidate (ngSubmit)="filtrer()">
+
+      <div class="ld-filters__field">
+        <label class="ld-filters__label">Statut</label>
+        <p-select
+          formControlName="statut"
+          [options]="statutOptions"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="ld-filters__select"
+          aria-label="Filtrer par statut"
+        />
+      </div>
+
+      <div class="ld-filters__field">
+        <label class="ld-filters__label">Conseiller</label>
+        <p-select
+          [options]="conseillerOptions"
+          [ngModel]="null"
+          [ngModelOptions]="{ standalone: true }"
+          [disabled]="true"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="ld-filters__select"
+          aria-label="Filtrer par conseiller"
+        />
+      </div>
+
+      <div class="ld-filters__field">
+        <label class="ld-filters__label">Agence / zone</label>
+        <p-select
+          [options]="agenceOptions"
+          [ngModel]="null"
+          [ngModelOptions]="{ standalone: true }"
+          [disabled]="true"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="ld-filters__select"
+          aria-label="Filtrer par agence ou zone"
+        />
+      </div>
+
+      <div class="ld-filters__field">
+        <label class="ld-filters__label">Source</label>
+        <p-select
+          formControlName="canal"
+          [options]="canalOptions"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="ld-filters__select"
+          aria-label="Filtrer par source"
+        />
+      </div>
+
+      <div class="ld-filters__field ld-filters__field--grow">
+        <label class="ld-filters__label">Recherche</label>
+        <div class="ld-search-wrap">
+          <i class="pi pi-search ld-search-wrap__icon" aria-hidden="true"></i>
+          <input
+            pInputText
+            formControlName="search"
+            placeholder="Nom, téléphone, email..."
+            class="ld-search-wrap__input"
+            autocomplete="off"
+            aria-label="Rechercher un lead"
+          />
+        </div>
+      </div>
+
+      <p-button type="submit" label="Filtrer" icon="pi pi-filter" />
+    </form>
+  </div>
+
+  <!-- ── Card tableau ──────────────────────────────────────────────────────── -->
+  <div class="card ld-card-table">
+
+    <div class="ld-results-header">
+      <span class="ld-results-header__count">
+        {{ totalItems() }} lead{{ totalItems() > 1 ? 's' : '' }}
+      </span>
+      <span class="ld-results-header__note">Hors leads convertis &amp; perdus archivés</span>
+    </div>
+
+    <p-table
+      [value]="items()"
+      [loading]="loading()"
+      styleClass="p-datatable-sm ld-table"
+      [rowHover]="true"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Prospect</th>
+          <th>Contact</th>
+          <th>Source</th>
+          <th>Conseiller</th>
+          <th>Agence</th>
+          <th class="ld-table__num">Simulations</th>
+          <th>Dernier contact</th>
+          <th>Statut</th>
+          <th class="ld-table__action"></th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-item>
+        <tr class="ld-table__row">
+          <td>
+            <div class="ld-prospect">
+              <span class="ld-prospect__avatar">{{ prospectInitials(item) }}</span>
+              <span class="ld-prospect__name">{{ prospectLabel(item) }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="ld-contact">
+              <span class="ld-contact__line">{{ dash(item.prospectTelephone) }}</span>
+              <span class="ld-contact__line ld-contact__line--muted">{{ dash(item.prospectEmail) }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="ld-source"><i [class]="canalIcon(item.canal)"></i> {{ canalLabel(item.canal) }}</span>
+          </td>
+          <td class="ld-table__muted">-</td>
+          <td>{{ dash(item.prospectZoneLibelle) }}</td>
+          <td class="ld-table__num ld-table__muted">-</td>
+          <td>{{ item.dateSimulation ? (item.dateSimulation | date:'dd/MM · HH:mm') : '-' }}</td>
+          <td>
+            <p-tag [value]="statutLabel(item.statut)" [severity]="statutSeverity(item.statut)" />
+          </td>
+          <td class="ld-table__action"><i class="pi pi-chevron-right"></i></td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="9" class="ld-table__empty">Aucun lead pour ces filtres</td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    @if (totalItems() > 0) {
+      <div class="ld-paginator-bar">
+        <span class="ld-paginator-bar__info">
+          {{ pageStart() }}–{{ pageEnd() }} sur {{ totalItems() }} lead{{ totalItems() > 1 ? 's' : '' }}
+        </span>
+        <p-paginator
+          [rows]="pageSize()"
+          [totalRecords]="totalItems()"
+          [first]="page() * pageSize()"
+          [rowsPerPageOptions]="[7, 20, 50]"
+          (onPageChange)="onPageChange($event)"
+          styleClass="ld-paginator"
+        />
+      </div>
+    }
+
+  </div>
+</div>
