@@ -10,7 +10,8 @@ import {
   untracked,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { combineLatest } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { SelectModule } from 'primeng/select';
@@ -101,55 +102,49 @@ export class CreditConfigFormDialogComponent implements OnInit {
   get isEditMode(): boolean { return this.creditConfig() !== null; }
 
   constructor() {
-    // Re-patcher quand creditConfig change (ouverture du dialog)
+    // Un seul effet : se redéclenche si le crédit sélectionné change OU si
+    // les listes pays/types finissent de charger après l'ouverture du dialog.
+    // Les deux conditions doivent être lues hors de `untracked` pour que
+    // l'effet dépende bien d'elles.
     effect(() => {
-      const cfg = this.creditConfig();
-      // Les écritures sur signaux dans un effect doivent être isolées
+      const cfg   = this.creditConfig();
+      const ready = this.optionsReady();
+
       untracked(() => {
         this.errorMessage.set(null);
         this.saving.set(false);
         this.activating.set(false);
+
+        if (cfg) {
+          this.form.get('creditId')?.disable();
+          if (ready) this._patchForm(cfg);
+        } else {
+          this.form.reset();
+          this.form.get('creditId')?.enable();
+        }
       });
-
-      if (cfg) {
-        this._patchForm(cfg);
-        this.form.get('creditId')?.disable();
-      } else {
-        this.form.reset();
-        this.form.get('creditId')?.enable();
-      }
-    });
-
-    // Re-patcher dès que les options sont prêtes (fix timing HTTP vs effect)
-    effect(() => {
-      if (!this.optionsReady()) return;
-      const cfg = this.creditConfig();
-      if (cfg) {
-        // Force PrimeNG à retrouver l'option maintenant que la liste est chargée
-        untracked(() => this._patchForm(cfg));
-      }
     });
   }
 
   ngOnInit(): void {
     this._loadCatalogue();
+    this._loadOptions();
+  }
 
-    // Charger pays + types en parallèle, puis signaler que les options sont prêtes
-    combineLatest([
-      this.paysService.getAll(),
-      this.tcService.getAll(),
-    ]).subscribe({
-      next: ([pays, tcPage]) => {
-        this.paysOptions.set(pays);
-        this.typesOptions.set(
-          tcPage.content.map((tc: TypeCredit) => ({
-            label: tc.libelle,
-            value: tc.id,
-          }))
-        );
-        // Déclenche le second effect qui re-patche les selects
-        this.optionsReady.set(true);
-      },
+  private _loadOptions(): void {
+    forkJoin({
+      pays: this.paysService.getAll().pipe(catchError(() => of([] as Pays[]))),
+      types: this.tcService.getAll().pipe(catchError(() => of({ content: [] as TypeCredit[] }))),
+    }).subscribe(({ pays, types }) => {
+      this.paysOptions.set(pays);
+      this.typesOptions.set(types.content.map((tc: TypeCredit) => ({ label: tc.libelle, value: tc.id })));
+
+      if (!pays.length || !types.content.length) {
+        this.errorMessage.set('Impossible de charger les listes pays / types de crédit. Réessayez.');
+      }
+
+      // Déclenche l'effet qui (re)patche les selects une fois les options en main
+      this.optionsReady.set(true);
     });
   }
 
@@ -170,7 +165,7 @@ export class CreditConfigFormDialogComponent implements OnInit {
   private _patchForm(cfg: CreditConfig): void {
     this.form.patchValue({
       libelle:       cfg.libelle,
-      codePays:      cfg.codePays,
+      codePays:      cfg.codePays ? cfg.codePays.toUpperCase() : null,
       typeCreditId:  cfg.typeCreditId,
       description:   cfg.description,
       methodeCalcul: cfg.methodeCalcul,
@@ -195,7 +190,11 @@ export class CreditConfigFormDialogComponent implements OnInit {
   }
 
   submit(activate: boolean): void {
-    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.errorMessage.set('Veuillez corriger les champs en erreur avant de continuer.');
+      return;
+    }
     if (activate) this.activating.set(true); else this.saving.set(true);
     this.errorMessage.set(null);
 
