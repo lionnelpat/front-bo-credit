@@ -60,6 +60,13 @@ export const routes: Routes = [
             (m) => m.LEADS_ROUTES
           ),
       },
+      {
+        path: 'pays',
+        loadChildren: () =>
+          import('./features/pays/pays.routes').then(
+            (m) => m.PAYS_ROUTES
+          ),
+      },
       { path: 'pages', loadChildren: () => import('./pages/pages.routes') }
     ]
   },

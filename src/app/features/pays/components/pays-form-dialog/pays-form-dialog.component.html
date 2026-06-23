@@ -1,0 +1,131 @@
+<p-dialog
+  [visible]="visible()"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="true"
+  styleClass="pays-dialog"
+  (onHide)="onClose()"
+>
+  <ng-template pTemplate="header">
+    <div class="dialog-header">
+      <span class="dialog-header__title">{{ title }}</span>
+      <span class="dialog-header__subtitle">{{ subtitle }}</span>
+    </div>
+  </ng-template>
+
+  <form [formGroup]="form" class="dialog-form" (ngSubmit)="submit()" novalidate>
+
+    @if (errorMessage()) {
+      <p-message severity="error" [text]="errorMessage()!" styleClass="w-full mb-4" />
+    }
+
+    <!-- Code & Libellé -->
+    <div class="form-row">
+      <div class="form-field">
+        <label for="codePays" class="form-label">Code pays <span class="required">*</span></label>
+        <input
+          pInputText
+          id="codePays"
+          formControlName="codePays"
+          placeholder="ex: SN"
+          maxlength="3"
+          style="text-transform: uppercase;"
+          [class.ng-invalid]="form.controls.codePays.invalid && form.controls.codePays.touched"
+        />
+        @if (form.controls.codePays.invalid && form.controls.codePays.touched) {
+          <small class="form-error">Le code pays est obligatoire</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="libelle" class="form-label">Libellé <span class="required">*</span></label>
+        <input
+          pInputText
+          id="libelle"
+          formControlName="libelle"
+          placeholder="ex: Sénégal"
+          [class.ng-invalid]="form.controls.libelle.invalid && form.controls.libelle.touched"
+        />
+        @if (form.controls.libelle.invalid && form.controls.libelle.touched) {
+          <small class="form-error">Le libellé est obligatoire</small>
+        }
+      </div>
+    </div>
+
+    <!-- Devise -->
+    <div class="form-field form-field--full">
+      <label for="devise" class="form-label">Devise <span class="required">*</span></label>
+      <input
+        pInputText
+        id="devise"
+        formControlName="devise"
+        placeholder="ex: XOF"
+        style="text-transform: uppercase;"
+        [class.ng-invalid]="form.controls.devise.invalid && form.controls.devise.touched"
+      />
+      @if (form.controls.devise.invalid && form.controls.devise.touched) {
+        <small class="form-error">La devise est obligatoire</small>
+      }
+    </div>
+
+    <!-- Taux TVA / Taux usure max -->
+    <div class="form-row">
+      <div class="form-field">
+        <label for="tauxTva" class="form-label">Taux TVA (%) <span class="required">*</span></label>
+        <input
+          pInputText
+          id="tauxTva"
+          type="number"
+          step="0.01"
+          formControlName="tauxTva"
+          placeholder="ex: 18"
+          [class.ng-invalid]="form.controls.tauxTva.invalid && form.controls.tauxTva.touched"
+        />
+        @if (form.controls.tauxTva.invalid && form.controls.tauxTva.touched) {
+          <small class="form-error">Le taux de TVA est obligatoire</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="tauxUsureMax" class="form-label">Taux d'usure max. (%) <span class="required">*</span></label>
+        <input
+          pInputText
+          id="tauxUsureMax"
+          type="number"
+          step="0.01"
+          formControlName="tauxUsureMax"
+          placeholder="ex: 15"
+          [class.ng-invalid]="form.controls.tauxUsureMax.invalid && form.controls.tauxUsureMax.touched"
+        />
+        @if (form.controls.tauxUsureMax.invalid && form.controls.tauxUsureMax.touched) {
+          <small class="form-error">Le taux d'usure max. est obligatoire</small>
+        }
+      </div>
+    </div>
+
+    <!-- Actif -->
+    <div class="form-field form-field--full form-field--switch">
+      <label for="actif" class="form-label">Pays actif</label>
+      <p-toggleswitch id="actif" formControlName="actif" />
+    </div>
+
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="dialog-footer">
+      <p-button
+        label="Annuler"
+        severity="secondary"
+        [outlined]="true"
+        [disabled]="loading()"
+        (onClick)="onClose()"
+      />
+      <p-button
+        [label]="mode() === 'create' ? 'Créer' : 'Enregistrer'"
+        [loading]="loading()"
+        (onClick)="submit()"
+      />
+    </div>
+  </ng-template>
+</p-dialog>
