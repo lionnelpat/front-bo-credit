@@ -173,11 +173,11 @@
     <div class="cvf-form__row">
       <div class="cvf-form__field">
         <label for="cvfFrais" class="cvf-form__label">
-          Frais de dossier (FCFA) <span class="cvf-required">*</span>
+          Frais de dossier (%) <span class="cvf-required">*</span>
         </label>
         <p-inputnumber inputId="cvfFrais" formControlName="fraisDossier"
-          [min]="0" [useGrouping]="true" locale="fr-FR"
-          styleClass="w-full" placeholder="0"
+          [min]="0" [max]="100" [maxFractionDigits]="2" suffix=" %"
+          styleClass="w-full" placeholder="0.00"
           [class.ng-invalid]="form.get('fraisDossier')?.invalid && form.get('fraisDossier')?.touched" />
         @if (form.get('fraisDossier')?.invalid && form.get('fraisDossier')?.touched) {
           <small class="cvf-form__error-hint">Les frais de dossier sont obligatoires</small>

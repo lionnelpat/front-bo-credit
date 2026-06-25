@@ -28,6 +28,7 @@ export interface ConventionSummaryDTO {
   raisonSociale: string;
   typeEmployeur: TypeEmployeur;
   creditCode: string;
+  creditLibelle: string;
   statut: StatutConvention;
   dateDebutValidite: string;
   dateFinValidite: string | null;

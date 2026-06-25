@@ -27,7 +27,7 @@ export class AppMenuComponent implements OnInit {
         items: [
           { label: 'Tableau de bord', icon: 'pi pi-fw pi-objects-column', routerLink: ['/dashboard'] },
           { label: 'Simulations', icon: 'pi pi-fw pi-calculator', routerLink: ['/simulations'] },
-          { label: 'Leads / Prospects', icon: 'pi pi-fw pi-users', routerLink: ['/leads'] },
+          // { label: 'Leads / Prospects', icon: 'pi pi-fw pi-users', routerLink: ['/leads'] },
         ]
       },
       {

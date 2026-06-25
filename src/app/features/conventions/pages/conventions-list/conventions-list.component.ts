@@ -311,6 +311,7 @@ export class ConventionsListComponent implements OnInit {
       raisonSociale:    c.raisonSociale,
       typeEmployeur:    c.typeEmployeur,
       creditCode:       c.creditCode,
+      creditLibelle:    c.creditLibelle,
       statut:           c.statut,
       dateDebutValidite: c.dateDebutValidite,
       dateFinValidite:  c.dateFinValidite,

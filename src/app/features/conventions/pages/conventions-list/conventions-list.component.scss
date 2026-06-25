@@ -150,7 +150,7 @@
   white-space: nowrap;
 
   &__sep  { color: var(--text-color-secondary); }
-  &__open { color: var(--primary-color); font-size: 1rem; font-weight: 700; cursor: default; }
+  &__open { color: var(--primary-color); padding: 10px; font-size: 1rem; font-weight: 700; cursor: default; }
 }
 
 .cv-code {

@@ -123,7 +123,7 @@ export class ConventionFormDialogComponent implements OnInit {
       tauxHt:            new FormControl<number | null>(null, [Validators.required, Validators.min(0)]),
       apport:            new FormControl<number | null>(null, [Validators.min(0), Validators.max(100)]),
       financement:       new FormControl<number | null>(null, [Validators.required, Validators.min(0)]),
-      fraisDossier:      new FormControl<number | null>(null, [Validators.required, Validators.min(0)]),
+      fraisDossier:      new FormControl<number | null>(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       quotite:           new FormControl<number | null>(null, [Validators.min(0), Validators.max(100)]),
 
       // Durée

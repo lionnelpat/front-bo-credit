@@ -16,7 +16,7 @@ export const environment = {
     adminEndpoint:    `${KEYCLOAK_URL}/admin/realms/${KEYCLOAK_REALM}/users`,
 
     clientId:     'cbao-rest',
-    clientSecret: 'lNXjDIfvOuvuAbgfXJlYT33LxEZDrIDb',
+    clientSecret: 'RpyhNlN06dOlvkoY7qSjTfyJZQ2kNlEJ',
     grantType:    'password',
   },
 
